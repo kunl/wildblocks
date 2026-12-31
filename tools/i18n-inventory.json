@@ -1,0 +1,1342 @@
+{
+  "generatedAt": "2026-12-31T03:49:49.206Z",
+  "files": [
+    {
+      "file": "index.html",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/screens.js",
+      "missing": false,
+      "tCalls": 96,
+      "uniqueKeys": 78
+    },
+    {
+      "file": "js/ui.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/hints.js",
+      "missing": false,
+      "tCalls": 37,
+      "uniqueKeys": 37
+    },
+    {
+      "file": "js/foes.js",
+      "missing": false,
+      "tCalls": 59,
+      "uniqueKeys": 53
+    },
+    {
+      "file": "js/stage.js",
+      "missing": false,
+      "tCalls": 125,
+      "uniqueKeys": 109
+    },
+    {
+      "file": "js/math.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/school.js",
+      "missing": false,
+      "tCalls": 80,
+      "uniqueKeys": 73
+    },
+    {
+      "file": "js/school/report.js",
+      "missing": false,
+      "tCalls": 8,
+      "uniqueKeys": 3
+    },
+    {
+      "file": "js/school/paper.js",
+      "missing": false,
+      "tCalls": 18,
+      "uniqueKeys": 18
+    },
+    {
+      "file": "js/school/paper_practice.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/paper_pages.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/paper_sheets.js",
+      "missing": false,
+      "tCalls": 2,
+      "uniqueKeys": 2
+    },
+    {
+      "file": "js/school/paper_words.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/paper_items.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/paper_art.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/map.js",
+      "missing": false,
+      "tCalls": 28,
+      "uniqueKeys": 1
+    },
+    {
+      "file": "js/school/player.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/field.js",
+      "missing": false,
+      "tCalls": 3,
+      "uniqueKeys": 3
+    },
+    {
+      "file": "js/school/room.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/placement.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/days.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/school/ask.js",
+      "missing": false,
+      "tCalls": 0,
+      "uniqueKeys": 0
+    },
+    {
+      "file": "js/teacher/parent.js",
+      "missing": false,
+      "tCalls": 7,
+      "uniqueKeys": 6
+    }
+  ],
+  "totalTCalls": 463,
+  "uniqueKeys": 369,
+  "translatedKeys": 72,
+  "missingZh": [
+    {
+      "key": "screens.players.stars",
+      "en": "{n} stars"
+    },
+    {
+      "key": "screens.creator.changeLook",
+      "en": "Change your look"
+    },
+    {
+      "key": "screens.creator.prizes",
+      "en": "Your prizes"
+    },
+    {
+      "key": "screens.map.dayN",
+      "en": "Day {d}: {name}"
+    },
+    {
+      "key": "screens.map.starsOf90",
+      "en": "{n} of 90"
+    },
+    {
+      "key": "screens.map.eggReady",
+      "en": "Egg is {n} percent ready"
+    },
+    {
+      "key": "screens.map.goldSub",
+      "en": "Gold Islands! More monsters, wilder bosses"
+    },
+    {
+      "key": "screens.map.bossFriend",
+      "en": "{boss} is your friend now"
+    },
+    {
+      "key": "screens.map.bossLabel",
+      "en": "Boss: {boss}"
+    },
+    {
+      "key": "screens.map.beatBoss",
+      "en": "Beat {boss} to open this world"
+    },
+    {
+      "key": "screens.map.bestFloor",
+      "en": "Best: floor {n}"
+    },
+    {
+      "key": "screens.map.newTomorrow",
+      "en": "New one tomorrow"
+    },
+    {
+      "key": "hints.picture",
+      "en": "picture hint"
+    },
+    {
+      "key": "hints.double",
+      "en": "Two the same! That is a double!"
+    },
+    {
+      "key": "hints.fillten",
+      "en": "Fill up the ten first. ${big} needs ${10 - big} more. Then add the rest."
+    },
+    {
+      "key": "hints.tenmore",
+      "en": "That is a full ten, and some more."
+    },
+    {
+      "key": "hints.counton",
+      "en": "Start at the big number. Then count up."
+    },
+    {
+      "key": "hints.hoptens",
+      "en": "Hop by tens!"
+    },
+    {
+      "key": "hints.easyhops",
+      "en": "Break it into easy hops."
+    },
+    {
+      "key": "hints.onehop",
+      "en": "Just one little hop."
+    },
+    {
+      "key": "hints.maketen3",
+      "en": "${a0} and ${a1} make ten. Do those first."
+    },
+    {
+      "key": "hints.addtwo",
+      "en": "Add two of them first. Then the last one."
+    },
+    {
+      "key": "hints.howbig",
+      "en": "How big are both hops?"
+    },
+    {
+      "key": "hints.nextten",
+      "en": "Hop to the next ten first."
+    },
+    {
+      "key": "hints.inAll",
+      "en": "${f.n} in all"
+    },
+    {
+      "key": "hints.moretens",
+      "en": "How many more tens make one hundred?"
+    },
+    {
+      "key": "hints.countblue",
+      "en": "Count the empty boxes."
+    },
+    {
+      "key": "hints.backten",
+      "en": "Go back to ten first. Then take away the rest."
+    },
+    {
+      "key": "hints.cross",
+      "en": "Cross them off. Count what is left."
+    },
+    {
+      "key": "hints.hopback",
+      "en": "Hop back in easy hops."
+    },
+    {
+      "key": "hints.lineup",
+      "en": "Line them up. Count the extra ones."
+    },
+    {
+      "key": "hints.nowadd",
+      "en": "Now add them."
+    },
+    {
+      "key": "hints.split",
+      "en": "Split ${f.s} into ${ten} and ${o}."
+    },
+    {
+      "key": "hints.fiverows",
+      "en": "Do 5 rows first: ${5 * f.s}. Then ${f.g - 5} more ${f.g === 6 ? 'row' : 'rows'}."
+    },
+    {
+      "key": "hints.rows",
+      "en": "Count them up, one row at a time."
+    },
+    {
+      "key": "hints.share",
+      "en": "One for you, one for you! Everybody gets the same."
+    },
+    {
+      "key": "hints.long",
+      "en": "Look at how long each row is."
+    },
+    {
+      "key": "hints.lookhund",
+      "en": "Look at the hundreds first!"
+    },
+    {
+      "key": "hints.looktens",
+      "en": "Look at the tens first!"
+    },
+    {
+      "key": "hints.samehop",
+      "en": "It hops the same each time: ${f.step}."
+    },
+    {
+      "key": "hints.middle",
+      "en": "Look at the middle first. Is ${f.n} more, or less?"
+    },
+    {
+      "key": "hints.blocksQuiet",
+      "en": "the numbers as blocks"
+    },
+    {
+      "key": "hints.rowsQuiet",
+      "en": "${f.g} rows of ${f.s}"
+    },
+    {
+      "key": "hints.blocksShare",
+      "en": "${f.n} blocks to share"
+    },
+    {
+      "key": "hints.storyPic",
+      "en": "story picture"
+    },
+    {
+      "key": "hints.tapadd",
+      "en": "Tap to add the blue blocks!"
+    },
+    {
+      "key": "hints.partTap",
+      "en": "Tap to add blue blocks until you get to ${f.n}!"
+    },
+    {
+      "key": "hints.taptake",
+      "en": "Tap to take them away!"
+    },
+    {
+      "key": "hints.taprow",
+      "en": "Tap to add the rows!"
+    },
+    {
+      "key": "foes.greedy.biggest",
+      "en": "Biggest!"
+    },
+    {
+      "key": "foes.greedy.smallest",
+      "en": "Smallest!"
+    },
+    {
+      "key": "foes.shell.title",
+      "en": "Smash the crate!"
+    },
+    {
+      "key": "foes.shell.sub",
+      "en": "Something is hiding in there"
+    },
+    {
+      "key": "foes.crate.bubble",
+      "en": "It is hiding in a crate! Smash it open first."
+    },
+    {
+      "key": "foes.loose.bubble",
+      "en": "Numbers on the ground! Run and grab the right one."
+    },
+    {
+      "key": "foes.slide.bubble",
+      "en": "One block is sliding on the ice. Catch it!"
+    },
+    {
+      "key": "foes.tile.bubble",
+      "en": "One block is on the fire tile. Wait until it cools down!"
+    },
+    {
+      "key": "foes.high.bubble",
+      "en": "One block is up high! Bounce up and grab it."
+    },
+    {
+      "key": "foes.grab.bubble",
+      "en": "Now run to the monster!"
+    },
+    {
+      "key": "foes.grab.say",
+      "en": "Grab the block, then run to the monster!"
+    },
+    {
+      "key": "foes.warm.bubble",
+      "en": "Welcome back! Let us warm up!"
+    },
+    {
+      "key": "foes.warm.say",
+      "en": "Welcome back! Let us warm up!"
+    },
+    {
+      "key": "foes.kid.twins",
+      "en": "Add them up!"
+    },
+    {
+      "key": "foes.kid.trio",
+      "en": "Add all three"
+    },
+    {
+      "key": "foes.kid.gulper",
+      "en": "How much more?"
+    },
+    {
+      "key": "foes.kid.pair",
+      "en": "Pick two that fill it up"
+    },
+    {
+      "key": "foes.kid.blockhead",
+      "en": "How many are left?"
+    },
+    {
+      "key": "foes.kid.chonk",
+      "en": "Feed it tens and ones"
+    },
+    {
+      "key": "foes.kid.pack",
+      "en": "${p.fact.g} groups of ${p.fact.s}"
+    },
+    {
+      "key": "foes.kid.sharer",
+      "en": "${p.fact.n} shared by ${p.fact.g}. How many each?"
+    },
+    {
+      "key": "foes.kid.greedy.big",
+      "en": "Give it the biggest number"
+    },
+    {
+      "key": "foes.kid.greedy.small",
+      "en": "Give it the smallest number"
+    },
+    {
+      "key": "foes.kid.worm",
+      "en": "What comes next?"
+    },
+    {
+      "key": "foes.kid.floater",
+      "en": "Slide the pin, then FIRE"
+    },
+    {
+      "key": "foes.ask.readAloud",
+      "en": "Read it to me"
+    },
+    {
+      "key": "foes.ask.showPicture",
+      "en": "Show me a picture"
+    },
+    {
+      "key": "foes.slow.prefix",
+      "en": "Whoa! Let us look first. "
+    },
+    {
+      "key": "foes.toast.notThat",
+      "en": "NOT THAT ONE!"
+    },
+    {
+      "key": "foes.toast.tooBig",
+      "en": "TOO BIG!"
+    },
+    {
+      "key": "foes.toast.tooSmall",
+      "en": "TOO SMALL!"
+    },
+    {
+      "key": "foes.newPower",
+      "en": "New superpower: ${SKILL[p.skill].name}!"
+    },
+    {
+      "key": "foes.newPower.say",
+      "en": "New superpower!"
+    },
+    {
+      "key": "foes.keepTrying",
+      "en": "You kept trying. That is how you get strong!"
+    },
+    {
+      "key": "foes.pair.make",
+      "en": "Make ${f.n}"
+    },
+    {
+      "key": "foes.fire",
+      "en": "FIRE!"
+    },
+    {
+      "key": "foes.grabRight",
+      "en": "Grab the right block!"
+    },
+    {
+      "key": "foes.nowPick",
+      "en": "Now pick the answer!"
+    },
+    {
+      "key": "foes.belly.empty",
+      "en": "empty belly"
+    },
+    {
+      "key": "foes.toast.tooMuch",
+      "en": "TOO MUCH!"
+    },
+    {
+      "key": "foes.toast.onesTen",
+      "en": "10 ones = 1 ten!"
+    },
+    {
+      "key": "foes.toast.bullseye",
+      "en": "BULLSEYE!"
+    },
+    {
+      "key": "foes.toast.tooFar",
+      "en": "TOO FAR!"
+    },
+    {
+      "key": "foes.toast.notFarEnough",
+      "en": "NOT FAR ENOUGH!"
+    },
+    {
+      "key": "foes.ptooey",
+      "en": "PTOOEY!"
+    },
+    {
+      "key": "foes.toast.newNumbers",
+      "en": "NEW NUMBERS!"
+    },
+    {
+      "key": "foes.burp.n",
+      "en": "BURP ${n}!"
+    },
+    {
+      "key": "foes.burp.lot",
+      "en": "That is a LOT of burps"
+    },
+    {
+      "key": "foes.word.smash",
+      "en": "SMASH!"
+    },
+    {
+      "key": "foes.bonusBurp",
+      "en": "BONUS BURP!"
+    },
+    {
+      "key": "foes.slime.bubble",
+      "en": "Slime ball! Move out of the way, or SMASH it right back!"
+    },
+    {
+      "key": "foes.pop.bonk",
+      "en": "BONK!"
+    },
+    {
+      "key": "foes.toast.niceHit",
+      "en": "NICE HIT!"
+    },
+    {
+      "key": "stage.floor",
+      "en": "Floor ${o.floor}"
+    },
+    {
+      "key": "stage.goldBoss",
+      "en": "GOLD BOSS"
+    },
+    {
+      "key": "stage.bossIsland",
+      "en": "BOSS ISLAND"
+    },
+    {
+      "key": "stage.goldIsland",
+      "en": "Gold island"
+    },
+    {
+      "key": "stage.island",
+      "en": "Island"
+    },
+    {
+      "key": "stage.spikyTitle",
+      "en": "SPIKY SLIME!"
+    },
+    {
+      "key": "stage.spikySub",
+      "en": "Now a hit takes ${n} hearts"
+    },
+    {
+      "key": "stage.spikySay",
+      "en": "Watch out! Spiky slime hits harder!"
+    },
+    {
+      "key": "stage.lives",
+      "en": "Tries"
+    },
+    {
+      "key": "stage.prog.critters",
+      "en": "Critters freed"
+    },
+    {
+      "key": "stage.goldenSnail",
+      "en": "GOLDEN SNAIL!"
+    },
+    {
+      "key": "stage.forkBubble",
+      "en": "Two ways! Build the bridge for a gold crate, or jump for gems."
+    },
+    {
+      "key": "stage.rainbowBubble",
+      "en": "I made you a rainbow. Go go go!"
+    },
+    {
+      "key": "stage.jumpAgain",
+      "en": "Whoops! Jump again in the air to go farther."
+    },
+    {
+      "key": "stage.bridgePick",
+      "en": "Pick planks that add up to exactly ${g.n}. Then we can cross!"
+    },
+    {
+      "key": "stage.bridgePickSay",
+      "en": "Pick planks that add up to exactly the number. Then we can cross!"
+    },
+    {
+      "key": "stage.readAloud",
+      "en": "Read it to me"
+    },
+    {
+      "key": "stage.bridgeLabel",
+      "en": "Bridge: {n}"
+    },
+    {
+      "key": "stage.bridgeSoFar",
+      "en": "{sum} so far. It needs to be {n} long"
+    },
+    {
+      "key": "stage.bridgeExact",
+      "en": "Make it exactly {n} long"
+    },
+    {
+      "key": "stage.showPicture",
+      "en": "Show me a picture"
+    },
+    {
+      "key": "stage.undoPlank",
+      "en": "Take the last plank back"
+    },
+    {
+      "key": "stage.tooLong",
+      "en": "TOO LONG!"
+    },
+    {
+      "key": "stage.howManyBridge",
+      "en": "You have {sum}. How many more to get to {n}?"
+    },
+    {
+      "key": "stage.stuckBridge",
+      "en": "Hmm. Nothing fits now. Take one back and try a new one."
+    },
+    {
+      "key": "stage.burpRushN",
+      "en": "BURP RUSH {n}!"
+    },
+    {
+      "key": "stage.burpRush",
+      "en": "BURP RUSH!"
+    },
+    {
+      "key": "stage.burpRushSub",
+      "en": "You know all of these!"
+    },
+    {
+      "key": "stage.burpRushSay",
+      "en": "Burp rush! You know all of these!"
+    },
+    {
+      "key": "stage.perfectRush",
+      "en": "PERFECT RUSH!"
+    },
+    {
+      "key": "stage.burpsN",
+      "en": "{n} BURPS!"
+    },
+    {
+      "key": "stage.gems20",
+      "en": "20 gems!"
+    },
+    {
+      "key": "stage.more",
+      "en": "MORE!"
+    },
+    {
+      "key": "stage.party.every",
+      "en": "Every single one!"
+    },
+    {
+      "key": "stage.party.record",
+      "en": "New record!"
+    },
+    {
+      "key": "stage.party.beat",
+      "en": "Beat it next time!"
+    },
+    {
+      "key": "stage.party.best",
+      "en": "Your best: {n}"
+    },
+    {
+      "key": "stage.colorBack",
+      "en": "COLOR BACK!"
+    },
+    {
+      "key": "stage.pickPower",
+      "en": "Pick a power!"
+    },
+    {
+      "key": "stage.pickPowerSay",
+      "en": "Pick a power!"
+    },
+    {
+      "key": "stage.youWild",
+      "en": "YOU ARE WILD!"
+    },
+    {
+      "key": "stage.hitButton",
+      "en": "Hit the button!"
+    },
+    {
+      "key": "stage.youWildSay",
+      "en": "You are WILD! Hit it!"
+    },
+    {
+      "key": "stage.goWild",
+      "en": "GO WILD!"
+    },
+    {
+      "key": "stage.questDone",
+      "en": "Quest done: ${q.t}! You got 30 gems."
+    },
+    {
+      "key": "stage.oof",
+      "en": "OOF!"
+    },
+    {
+      "key": "stage.backUp",
+      "en": "We do hard things. Back up!"
+    },
+    {
+      "key": "stage.runOver",
+      "en": "What a run! Look how far you got!"
+    },
+    {
+      "key": "stage.soccerKick",
+      "en": "Kick it in the right goal"
+    },
+    {
+      "key": "stage.saved",
+      "en": "SAVED!"
+    },
+    {
+      "key": "stage.goal",
+      "en": "GOOOAL!"
+    },
+    {
+      "key": "stage.soccerBubble",
+      "en": "Soccer time! Kick the ball into the goal with the right number."
+    },
+    {
+      "key": "stage.mineRows",
+      "en": "{g} rows of {s}. How many blocks?"
+    },
+    {
+      "key": "stage.mineHowMany",
+      "en": "How many blocks? Set the TNT!"
+    },
+    {
+      "key": "stage.tooMany",
+      "en": "TOO MANY!"
+    },
+    {
+      "key": "stage.notEnough",
+      "en": "NOT ENOUGH!"
+    },
+    {
+      "key": "stage.newWall",
+      "en": "NEW WALL!"
+    },
+    {
+      "key": "stage.mineBubble",
+      "en": "A wall! Count the blocks a smart way. Then BOOM!"
+    },
+    {
+      "key": "stage.mineBubbleSay",
+      "en": "A wall! Count the blocks a smart way. Then boom!"
+    },
+    {
+      "key": "stage.vault",
+      "en": "VAULT"
+    },
+    {
+      "key": "stage.hundreds",
+      "en": "Hundreds"
+    },
+    {
+      "key": "stage.tens",
+      "en": "Tens"
+    },
+    {
+      "key": "stage.ones",
+      "en": "Ones"
+    },
+    {
+      "key": "stage.picture",
+      "en": "Picture"
+    },
+    {
+      "key": "stage.unlock",
+      "en": "Unlock"
+    },
+    {
+      "key": "stage.skipVault",
+      "en": "Skip the vault"
+    },
+    {
+      "key": "stage.blocksPlaceSay",
+      "en": "How many blocks? Set the tens and the ones."
+    },
+    {
+      "key": "stage.goldBlocks",
+      "en": "+4 Gold blocks"
+    },
+    {
+      "key": "stage.vaultBubble",
+      "en": "A vault! Walk up and dial in the number."
+    },
+    {
+      "key": "stage.stonesJump",
+      "en": "Jump on the right stone"
+    },
+    {
+      "key": "stage.stonesBubble",
+      "en": "Jump on the stone with the right number. Wrong ones sink!"
+    },
+    {
+      "key": "stage.roomDone1",
+      "en": "YOU DID IT!"
+    },
+    {
+      "key": "stage.roomDone2",
+      "en": "AWESOME!"
+    },
+    {
+      "key": "stage.roomDone3",
+      "en": "NICE ONE!"
+    },
+    {
+      "key": "stage.roomDone4",
+      "en": "BOOM!"
+    },
+    {
+      "key": "stage.bossAte",
+      "en": "It ate EVERYTHING"
+    },
+    {
+      "key": "stage.jumpWave",
+      "en": "JUMP over the wave!"
+    },
+    {
+      "key": "stage.jumpWaveSay",
+      "en": "Jump over the wave!"
+    },
+    {
+      "key": "stage.bonkBubble",
+      "en": "Smash the slime back at the boss!"
+    },
+    {
+      "key": "stage.runLeft",
+      "en": "RUN LEFT!"
+    },
+    {
+      "key": "stage.runRight",
+      "en": "RUN RIGHT!"
+    },
+    {
+      "key": "stage.minisSay",
+      "en": "Oh no, tiny slimes! Smash them all!"
+    },
+    {
+      "key": "stage.bonked",
+      "en": "BONKED!"
+    },
+    {
+      "key": "stage.bonkN",
+      "en": "BONK {n}!"
+    },
+    {
+      "key": "stage.bonkDouble",
+      "en": "The next burp counts DOUBLE"
+    },
+    {
+      "key": "stage.bossHungry",
+      "en": "It is out of breath and HUNGRY! Feed it the right number!"
+    },
+    {
+      "key": "stage.bossHungrySay",
+      "en": "It is out of breath and hungry! Feed it the right number!"
+    },
+    {
+      "key": "stage.buuurp",
+      "en": "BUUUUUURP!"
+    },
+    {
+      "key": "stage.outBurped",
+      "en": "You out-burped the boss! Run to the portal!"
+    },
+    {
+      "key": "stage.outBurpedSay",
+      "en": "You out burped the boss! Run to the portal!"
+    },
+    {
+      "key": "stage.grabBoss",
+      "en": "Grab the right block. Feed the boss!"
+    },
+    {
+      "key": "stage.feedBoss",
+      "en": "Feed the boss!"
+    },
+    {
+      "key": "stage.doubleBurp",
+      "en": "DOUBLE BURP!"
+    },
+    {
+      "key": "stage.newNumbers",
+      "en": "NEW NUMBERS!"
+    },
+    {
+      "key": "stage.grabBlock",
+      "en": "Grab the right block and throw it to the boss!"
+    },
+    {
+      "key": "stage.nextFloor",
+      "en": "NEXT FLOOR!"
+    },
+    {
+      "key": "stage.islandSaved",
+      "en": "ISLAND SAVED!"
+    },
+    {
+      "key": "stage.tut.intro1Say",
+      "en": "Oh no! Big Burpo is eating all the numbers! The color is going away!"
+    },
+    {
+      "key": "stage.tut.intro1",
+      "en": "Oh no! Big Burpo is eating all the numbers!"
+    },
+    {
+      "key": "stage.tut.intro2Say",
+      "en": "Only you can get it back. Let us go!"
+    },
+    {
+      "key": "stage.tut.intro2",
+      "en": "Only YOU can get it back. Let us go!"
+    },
+    {
+      "key": "stage.tut.runTouch",
+      "en": "Put your thumb here on the left and slide to run!"
+    },
+    {
+      "key": "stage.tut.runKeys",
+      "en": "Use the arrow keys to run!"
+    },
+    {
+      "key": "stage.tut.jumpTouch",
+      "en": "Now jump! Tap the blue button. Tap it twice to jump again in the air!"
+    },
+    {
+      "key": "stage.tut.jumpKeys",
+      "en": "Now jump! Press space. Press it again in the air to jump higher!"
+    },
+    {
+      "key": "stage.tut.smashTouch",
+      "en": "Smash a crate! Get close and tap the red button."
+    },
+    {
+      "key": "stage.tut.smashKeys",
+      "en": "Smash a crate! Get close and press F."
+    },
+    {
+      "key": "stage.tut.follow",
+      "en": "Follow the path. Let us get the color back!"
+    },
+    {
+      "key": "school.weekStars",
+      "en": "${n} of ${l.length} stars this week"
+    },
+    {
+      "key": "school.gradeFinished",
+      "en": "${GRADE_NAMES[w.grade]} is finished!"
+    },
+    {
+      "key": "school.myCertificate",
+      "en": "My certificate"
+    },
+    {
+      "key": "school.dayOf5",
+      "en": "Day ${now.d} of 5"
+    },
+    {
+      "key": "school.goOn",
+      "en": "Go on"
+    },
+    {
+      "key": "school.extraPractice",
+      "en": "Extra practice"
+    },
+    {
+      "key": "school.playAgain",
+      "en": "Play it again"
+    },
+    {
+      "key": "school.lookAgain",
+      "en": "Look again"
+    },
+    {
+      "key": "school.start",
+      "en": "Start"
+    },
+    {
+      "key": "school.knowAlready",
+      "en": "I already know this"
+    },
+    {
+      "key": "school.close",
+      "en": "Close"
+    },
+    {
+      "key": "school.stillGrowing",
+      "en": "Still growing. It comes back in warm-ups."
+    },
+    {
+      "key": "school.bestTest",
+      "en": "Best test: ${r.sc} of 100"
+    },
+    {
+      "key": "school.puzzleBtn",
+      "en": "Puzzle: ${esc(puzzleTitle(id))}"
+    },
+    {
+      "key": "school.thePicture",
+      "en": "the picture"
+    },
+    {
+      "key": "school.stopTitle",
+      "en": "Stop for now?"
+    },
+    {
+      "key": "school.stopBody",
+      "en": "Next time we go on right here."
+    },
+    {
+      "key": "school.stop",
+      "en": "Stop"
+    },
+    {
+      "key": "school.eggPercent",
+      "en": "Egg is ${Math.round((w / 30) * 100)} percent ready"
+    },
+    {
+      "key": "school.doneTitle",
+      "en": "${title}: done!"
+    },
+    {
+      "key": "school.isYoursNow",
+      "en": "is yours now!"
+    },
+    {
+      "key": "school.fieldTrip",
+      "en": "Field Trip!"
+    },
+    {
+      "key": "school.toTree",
+      "en": "To the tree"
+    },
+    {
+      "key": "school.extraPracticeTitle",
+      "en": "Extra practice"
+    },
+    {
+      "key": "school.crackedIt",
+      "en": "You cracked it!"
+    },
+    {
+      "key": "school.toughOne",
+      "en": "Tough one!"
+    },
+    {
+      "key": "school.oneMoreHarder",
+      "en": "One more, harder!"
+    },
+    {
+      "key": "school.tryAnother",
+      "en": "Try another one"
+    },
+    {
+      "key": "school.or",
+      "en": "or"
+    },
+    {
+      "key": "school.hatchEgg",
+      "en": "Hatch the egg!"
+    },
+    {
+      "key": "school.oneMoreDay",
+      "en": "One more school day"
+    },
+    {
+      "key": "school.whatATrip",
+      "en": "What a trip!"
+    },
+    {
+      "key": "school.monsterQuestions",
+      "en": "monster questions"
+    },
+    {
+      "key": "school.rightFirstTime",
+      "en": "right the first time"
+    },
+    {
+      "key": "school.knowOf",
+      "en": "You know ${right} of ${n} already. The rest will be fun to learn."
+    },
+    {
+      "key": "school.stillKnowOld",
+      "en": "You still know the older ideas. The new one wants one more look."
+    },
+    {
+      "key": "school.monsterHungry",
+      "en": "The monster is still hungry!"
+    },
+    {
+      "key": "school.lookTogether",
+      "en": "Let us look at these together."
+    },
+    {
+      "key": "school.fewMoreLook",
+      "en": "A few of these want one more look."
+    },
+    {
+      "key": "school.showMe",
+      "en": "Show me"
+    },
+    {
+      "key": "school.ofNAlready",
+      "en": "${right} of ${n} already!"
+    },
+    {
+      "key": "school.toughOneShort",
+      "en": "That was a tough one!"
+    },
+    {
+      "key": "school.stillGrowingSuffix",
+      "en": "is still growing."
+    },
+    {
+      "key": "school.keepInWarmups",
+      "en": "We will keep practicing this one in warm-ups."
+    },
+    {
+      "key": "school.onWeGo",
+      "en": "On we go!"
+    },
+    {
+      "key": "school.showMeFirst",
+      "en": "Show me first"
+    },
+    {
+      "key": "school.rightExclaim",
+      "en": "right!"
+    },
+    {
+      "key": "school.burp",
+      "en": "BURP!"
+    },
+    {
+      "key": "school.warmupReturns",
+      "en": "This idea will be back in your warm-ups."
+    },
+    {
+      "key": "school.weekOnceMore",
+      "en": "Next time we do this week once more, with new numbers. Then you beat the test."
+    },
+    {
+      "key": "school.wentBetter",
+      "en": "That went better!"
+    },
+    {
+      "key": "school.backToTree",
+      "en": "Back to the tree"
+    },
+    {
+      "key": "school.youKnowIt",
+      "en": "You know it!"
+    },
+    {
+      "key": "school.unitTest",
+      "en": "Unit Test"
+    },
+    {
+      "key": "school.bossTest",
+      "en": "Boss Test"
+    },
+    {
+      "key": "school.beaten",
+      "en": "beaten!"
+    },
+    {
+      "key": "school.treehousePart",
+      "en": "for your treehouse"
+    },
+    {
+      "key": "school.wow",
+      "en": "Wow!"
+    },
+    {
+      "key": "school.upTree",
+      "en": "Up the tree!"
+    },
+    {
+      "key": "school.warmUpFirst",
+      "en": "Warm up first?"
+    },
+    {
+      "key": "school.warmUpHintRest",
+      "en": "gets much easier after a quick look at"
+    },
+    {
+      "key": "school.warmUp",
+      "en": "Warm up"
+    },
+    {
+      "key": "school.noGoOn",
+      "en": "No, go on"
+    },
+    {
+      "key": "school.warmUpTitle",
+      "en": "Warm-up"
+    },
+    {
+      "key": "school.onToGrade",
+      "en": "On to ${GRADE_NAMES[g + 1]}!"
+    },
+    {
+      "key": "school.print",
+      "en": "Print"
+    },
+    {
+      "key": "school.treehouseSchool",
+      "en": "The Treehouse School"
+    },
+    {
+      "key": "school.placementGame",
+      "en": "First a little game. It shows the Professor where you start."
+    },
+    {
+      "key": "school.feedBlip",
+      "en": "Feed Blip!"
+    },
+    {
+      "key": "school.pickGrade",
+      "en": "or pick a grade"
+    },
+    {
+      "key": "paper.day1",
+      "en": "Day 1"
+    },
+    {
+      "key": "paper.day2",
+      "en": "Day 2"
+    },
+    {
+      "key": "paper.day3",
+      "en": "Day 3"
+    },
+    {
+      "key": "paper.day4",
+      "en": "Day 4"
+    },
+    {
+      "key": "paper.day5",
+      "en": "Pencil Power"
+    },
+    {
+      "key": "paper.answers",
+      "en": "Answers"
+    },
+    {
+      "key": "paper.tip",
+      "en": "Print at 100%, on letter paper. To save it: Print, then \"Save as PDF\" (on an iPad: Print, then Share)."
+    },
+    {
+      "key": "paper.blocked",
+      "en": "Printing is blocked here. Tap \"Get the file\", open it, and print it from there."
+    },
+    {
+      "key": "paper.title",
+      "en": "Paper pages"
+    },
+    {
+      "key": "paper.weekBefore",
+      "en": "week before"
+    },
+    {
+      "key": "paper.weekNext",
+      "en": "next week"
+    },
+    {
+      "key": "paper.newNumbers",
+      "en": "New numbers"
+    },
+    {
+      "key": "paper.getFile",
+      "en": "Get the file"
+    },
+    {
+      "key": "paper.print",
+      "en": "Print"
+    },
+    {
+      "key": "paper.tipFramed",
+      "en": "If nothing happens, tap \"Get the file\"."
+    },
+    {
+      "key": "paper.wholeWeek",
+      "en": "Whole week"
+    },
+    {
+      "key": "paper.busy",
+      "en": "Sharpening the pencils..."
+    }
+  ]
+}

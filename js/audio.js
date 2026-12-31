@@ -1,4 +1,5 @@
 // audio.js: every sound is made on the spot. Music files are used when they are there.
+import { isZh } from './i18n.js';
 let ctx, master, sfxG, musG, voxG, noiseBuf; const st = { sfx: 1, music: 1, voice: 1 };
 export const audio = { on: false, st };
 export function startAudio() {
@@ -88,12 +89,21 @@ export function doneParts(f, ans) { // the whole sentence, once he has it
 const loadV = (id) => { const h = vbuf[id]; if (h) { delete vbuf[id]; vbuf[id] = h; return Promise.resolve(h); } return fetch(voiceFiles[id]).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { const k = Object.keys(vbuf); if (k.length > 48) for (const q of k.slice(0, k.length - 48)) delete vbuf[q]; return (vbuf[id] = b); }); }; // the 48 clips used last stay ready
 function duck() { if (!ctx || !st.music) return; const g = musG.gain; g.cancelScheduledValues(N()); g.setTargetAtTime(0.16, N(), 0.08); } function unduck() { if (!ctx || !st.music) return; musG.gain.setTargetAtTime(0.42, N(), 0.4); }
 export async function sayParts(parts, text, then) {
-  if (!st.voice) { then?.(); return; } const ids = parts.flatMap(q => typeof q === 'number' ? numClips(q) : [q]); if (!ctx || ctx.state !== 'running' || !ids.length || ids.some(i => !voiceFiles[i])) return say(text, null, then); hush(); const my = ++vq; let bufs; try { bufs = await Promise.all(ids.map(loadV)); } catch { return speak(text, then); } if (my !== vq) return; duck();
+  if (!st.voice) { then?.(); return; } if (isZh()) return say(text, null, then); const ids = parts.flatMap(q => typeof q === 'number' ? numClips(q) : [q]); if (!ctx || ctx.state !== 'running' || !ids.length || ids.some(i => !voiceFiles[i])) return say(text, null, then); hush(); const my = ++vq; let bufs; try { bufs = await Promise.all(ids.map(loadV)); } catch { return speak(text, then); } if (my !== vq) return; duck();
   let t = N() + 0.03; vox = []; ids.forEach((id, i) => { const q = ctx.createBufferSource(), nx = ids[i + 1]; q.buffer = bufs[i]; q.connect(voxG); q.start(t); vox.push(q); t += bufs[i].duration + (nx && /^n\d/.test(id) && nx === 'n100' ? -0.06 : nx && /^n[2-9]0$|^n100$/.test(id) && /^n\d/.test(nx) ? -0.06 : 0.04); }); vox.at(-1).onended = () => { if (my === vq) { unduck(); vox = null; then?.(); } };
 }
 export const sayFact = (f, text, then) => sayParts(factParts(f), text, then);
 export function say(text, id, then) {
-  if (!st.voice) { then?.(); return; } hush(); if (id && voiceFiles[id] && ctx) { const my = ++vq; loadV(id).then(b => { if (my !== vq) return; duck(); const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.start(); vox = [s]; s.onended = () => { if (my === vq) { unduck(); then?.(); } }; }).catch(() => speak(text, then)); return; } speak(text, then);
+  if (!st.voice) { then?.(); return; } hush(); if (!isZh() && id && voiceFiles[id] && ctx) { const my = ++vq; loadV(id).then(b => { if (my !== vq) return; duck(); const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.start(); vox = [s]; s.onended = () => { if (my === vq) { unduck(); then?.(); } }; }).catch(() => speak(text, then)); return; } speak(text, then);
 }
-function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } if (!voicePick) { const v = s.getVoices().filter(v => /^en/i.test(v.lang)); voicePick = v.find(v => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name)) || v.find(v => /en[-_]US/i.test(v.lang)) || v[0]; } const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.rate = 0.95; u.pitch = 1.15; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); } catch { } }
+let zhVoicePick = null;
+export function pickZhVoice(voices) {
+  return voices.find(v => /^zh[-_]CN/i.test(v.lang)) || voices.find(v => /^zh[-_]TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)) || null;
+}
+function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } const useZh = isZh(); if (useZh) {
+    const voices = s.getVoices(); const zv = pickZhVoice(voices); if (!zv) { then?.(); return; } zhVoicePick = zv;
+    const u = new SpeechSynthesisUtterance(text); u.voice = zv; u.lang = 'zh-CN'; u.rate = 0.88; u.pitch = 1.05;
+    if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); return;
+  }
+  if (!voicePick) { const v = s.getVoices().filter(v => /^en/i.test(v.lang)); voicePick = v.find(v => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name)) || v.find(v => /en[-_]US/i.test(v.lang)) || v[0]; } const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.rate = 0.95; u.pitch = 1.15; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); } catch { then?.(); } }
 export function hush() { vq++; try { window.speechSynthesis?.cancel(); } catch { } for (const s of vox || []) { try { s.onended = null; s.stop(); } catch { } } if (vox) unduck(); vox = null; }

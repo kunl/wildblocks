@@ -1,5 +1,6 @@
 // voice.js: reading out loud, with each word lighting up as it is said, and listening while he holds or taps the microphone.
 import { audio, hush, say as clip, voiceFiles } from '../audio.js';
+import { getLocale } from '../i18n.js';
 
 /* ---------- words the voice can say ---------- */
 const PART = {
@@ -153,7 +154,7 @@ export function speak(text, { who = 'burp', onWord } = {}) {
     }
     if (tts) {
       walk(0.95);
-      tts.speak(out, { voice: who === 'blip' ? 'airy' : 'rounded', rate: 0.95, language: 'en' }).then(end, (e) => {
+      tts.speak(out, { voice: who === 'blip' ? 'airy' : 'rounded', rate: 0.95, language: getLocale() === 'zh-CN' ? 'zh-CN' : 'en' }).then(end, (e) => {
         if (e?.code === 'not_granted') tts = null;
         end();
       });
@@ -166,9 +167,12 @@ export function speak(text, { who = 'burp', onWord } = {}) {
       return;
     }
     const u = new SpeechSynthesisUtterance(out);
-    picked = picked || bestVoice(S.getVoices());
+    const zh = getLocale() === 'zh-CN';
+    picked = picked || (zh
+      ? (S.getVoices().find(v => /^zh[-_]CN/i.test(v.lang)) || S.getVoices().find(v => /^zh/i.test(v.lang)) || null)
+      : bestVoice(S.getVoices()));
     if (picked) u.voice = picked;
-    u.lang = picked?.lang || 'en-US';
+    u.lang = picked?.lang || (zh ? 'zh-CN' : 'en-US');
     u.rate = who === 'blip' ? 1 : 0.92;
     u.pitch = who === 'blip' ? 1.6 : 0.85;
     let told = false;

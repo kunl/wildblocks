@@ -1,5 +1,7 @@
 // paper_items.js: turns a school problem (see gen.js) into something to do with a pencil.
 //   paperItem(p) -> { html, key, wide, kind } or null when it only makes sense on a screen (dragging, colours, sound)
+import { t } from '../i18n.js';
+const pi = (slug, en, vars) => t(`paper.item.${slug}`, en, vars);
 import { picture, emptyClock, squares, line, esc, BLANK, writingLine } from './paper_art.js';
 
 const ABC = 'ABCDEFGHIJ',
@@ -65,7 +67,7 @@ const HANDS = {
     const [x, y] = flip ? [r, l] : [l, r];
     return (
       s(x) > s(y) && {
-        ask: 'Make both sides the same.',
+        ask: pi('balance.ask', 'Make both sides the same.'),
         body: `<div class="big">${text(`${x.join(' + ')} = ${y.join(' + ')} + ?`)}</div>`,
         key: show(s(x) - s(y)),
       }
@@ -73,14 +75,14 @@ const HANDS = {
   },
   'bar fit': (p) => ({
     ask: p.ask,
-    body: `<small>Write the numbers of the story in the bar, and a ? for the one we do not know.</small>${pic({ ...bare(p.b) })}`,
+    body: `<small>${pi('bar.small', 'Write the numbers of the story in the bar, and a ? for the one we do not know.')}</small>${pic({ ...bare(p.b) })}`,
     key: `Bar: ${barWords(p)}`,
     wide: true,
   }),
   'blocks build': (p) =>
     !p.b.dec && {
       ask: `Draw ${show(+/[\d,]+/.exec(p.ask)[0].replace(/,/g, ''))}.`,
-      body: box(0.9, /\d{3}/.test(p.ask) ? 'square = hundred, stick = ten, dot = one' : 'stick = ten, dot = one'),
+      body: box(0.9, /\d{3}/.test(p.ask) ? pi('blocks.hint.big', 'square = hundred, stick = ten, dot = one') : pi('blocks.hint.small', 'stick = ten, dot = one')),
       key: [
         [p.ans.h, 'square'],
         [p.ans.t, 'stick'],
@@ -91,7 +93,7 @@ const HANDS = {
         .join(', '),
     },
   'blocks sign': (p) => ({
-    ask: 'Write <, > or = between them.',
+    ask: pi('blocks.sign', 'Write <, > or = between them.'),
     body: `<div class="big">${show(p.b.rows[0])} <u class="ring"></u> ${show(p.b.rows[1])}</div>`,
     key: `${show(p.b.rows[0])} ${p.ans.sign} ${show(p.b.rows[1])}`,
   }),
@@ -103,7 +105,7 @@ const HANDS = {
   'blocks trade': (p) => {
     const [a, b] = /(\d+) \+ (\d+)/.exec(p.ask).slice(1).map(Number);
     return {
-      ask: `Put a ring around ten ones. Then add.`,
+      ask: pi('blocks.trade', 'Put a ring around ten ones. Then add.'),
       body: pic({ k: 'blocks', t: p.b.t, o: p.b.o }) + `<div class="big">${text(`${a} + ${b} = ?`)}</div>`,
       key: show(a + b),
     };
@@ -115,7 +117,7 @@ const HANDS = {
         .replace(/^Put down/, bills(p) ? 'Draw money that makes' : 'Draw coins that make')
         .replace(/\. Pay for it!$/, bills(p) ? '. Draw the money.' : '. Draw the coins.')
         .replace(/^Make/, 'Draw')}`,
-      body: box(0.8, bills(p) ? 'Draw bills: $1, $5, $10, $20' : 'P = 1¢, N = 5¢, D = 10¢, Q = 25¢'),
+      body: box(0.8, bills(p) ? pi('coins.billsHint', 'Draw bills: $1, $5, $10, $20') : pi('coins.coinsHint', 'P = 1¢, N = 5¢, D = 10¢, Q = 25¢')),
       key: few ? `${few} ${bills(p) ? 'pieces of money' : 'coins'}` : `anything that makes ${/\$?[\d.]+¢?/.exec(p.ask)[0].replace(/\.$/, '')}`,
     };
   },
@@ -138,7 +140,7 @@ const HANDS = {
   },
   'eq tiles': (p) => ({
     ask: p.ask.replace('Which sign goes in the box?', 'Which sign fits?').replace('Pick', 'Write'),
-    body: `<div class="big">${text(p.b.t || p.b.lines[0])}</div><small>Use: ${p.b.tiles.map((t) => `<b class="tile">${text(t)}</b>`).join(' ')}</small>`,
+    body: `<div class="big">${text(p.b.t || p.b.lines[0])}</div><small>${pi('eq.use', 'Use:')} ${p.b.tiles.map((t) => `<b class="tile">${text(t)}</b>`).join(' ')}</small>`,
     key: first(p.ans)
       .fill.map((v) => (typeof v === 'object' && v ? v.any?.[0] : v))
       .join(', '),
@@ -155,9 +157,9 @@ const HANDS = {
   'fcircle shade': (p) => ({ ask: p.ask.replace(/^Show/, 'Color'), body: pic(bare(p.b)), key: `${p.ans.n} of ${p.ans.d} parts` }),
   'graph set': (p) =>
     p.b.type !== 'tally' && {
-      ask: `${p.ask}${/[.]$/.test(p.ask) ? '' : '.'} ${p.b.type === 'bar' ? 'Color the bars.' : p.b.type === 'plot' ? 'Make an X for each one.' : 'Draw the pictures.'}`,
+      ask: `${p.ask}${/[.]$/.test(p.ask) ? '' : '.'} ${p.b.type === 'bar' ? pi('graph.bars', 'Color the bars.') : p.b.type === 'plot' ? pi('graph.plot', 'Make an X for each one.') : pi('graph.pics', 'Draw the pictures.')}`,
       body: pic({ ...bare(p.b) }, { high: 2.2 }),
-      key: 'see the numbers in the question',
+      key: pi('graph.key', 'see the numbers in the question'),
       wide: p.b.type === 'plot',
     },
   'groups share': (p) => {
@@ -170,9 +172,9 @@ const HANDS = {
     key: p.ask.replace('Fill it to ', 'up to '),
   }),
   'mirror paint': (p) => ({
-    ask: 'Color the other half so that both sides match.',
+    ask: pi('mirror.ask', 'Color the other half so that both sides match.'),
     body: pic(bare(p.b), { high: 1.9 }),
-    key: 'both sides match when you fold it',
+    key: pi('mirror.key', 'both sides match when you fold it'),
   }),
   'pic count': (p) => ({
     ask: p.ask.replace('Tap every', 'Cross out every').replace('one time.', 'as you count. How many?'),
@@ -180,20 +182,23 @@ const HANDS = {
     key: show(p.ans.count),
   }),
   'place cards': (p) => ({
-    ask: `${p.ask.replace(/\.$/, '')} with these digits.`,
+    ask: `${p.ask.replace(/\.$/, '')} ${pi('place.suffix', 'with these digits.')}`,
     body: `<div class="big">${p.b.tray.map((d) => `<b class="tile">${d}</b>`).join(' ')}</div>${answer()}`,
     key: show(p.ans.n),
   }),
   'ruler draw': (p) => ({
-    ask: `Use a real ruler. Draw a line ${show(p.ans.size)} ${p.b.unit === 'in' ? 'inches' : 'centimeters'} long.`,
+    ask: pi('ruler.ask', 'Use a real ruler. Draw a line {size} {unit} long.', {
+      size: show(p.ans.size),
+      unit: p.b.unit === 'in' ? pi('ruler.unit.in', 'inches') : pi('ruler.unit.cm', 'centimeters'),
+    }),
     body: box(0.55),
-    key: 'measure it with him',
+    key: pi('ruler.key', 'measure it with him'),
     wide: (p.b.unit === 'in' ? p.ans.size : p.ans.size / 2.54) > 3,
   }),
   'tens fill': (p) => {
     const [a, b] = /(\d+) \+ (\d+)/.exec(p.ask).slice(1).map(Number);
     return {
-      ask: 'Draw arrows to fill the ten. Then add.',
+      ask: pi('tens.fill', 'Draw arrows to fill the ten. Then add.'),
       body: pic(bare(p.b)) + `<div class="big">${text(`${a} + ${b} = ?`)}</div>`,
       key: show(a + b),
     };
@@ -219,7 +224,7 @@ const HANDS = {
   'line hop': (p) => {
     const s = /(\d+) \+ (\d+)/.exec(p.ask);
     return {
-      ask: `Draw the hops on the line. ${s ? `${s[0]} = ?` : ''}`,
+      ask: `${pi('line.hops', 'Draw the hops on the line.')} ${s ? `${s[0]} = ?` : ''}`,
       body: pic({ ...bare(p.b), marks: [p.b.pin] }),
       key: show(p.ans.at),
       wide: true,
@@ -227,7 +232,7 @@ const HANDS = {
   },
   'line pin': (p) => {
     const m = /pin on (.+)\.$/.exec(p.ask);
-    return m && { ask: `Mark ${m[1]} on the line.`, body: pic(bare(p.b)), key: `a dot at ${m[1]}`, wide: true };
+    return m && { ask: pi('line.mark', 'Mark {n} on the line.', { n: m[1] }), body: pic(bare(p.b)), key: pi('line.dot', 'a dot at {n}', { n: m[1] }), wide: true };
   },
   'ruler flag': (p) => ({
     ask: `How long is the ${p.b.thing}?`,
@@ -261,7 +266,7 @@ const HANDS = {
     key: p.b.bins.map((n) => `${n}: ${p.ans.bins[n].join(', ')}`).join('. '),
   }),
   'shapes sort': (p) => ({
-    ask: 'Write the letters in the right box.',
+    ask: pi('letters.box', 'Write the letters in the right box.'),
     body: pic({ ...bare(p.b), bins: undefined, list: p.b.list.map((q, i) => ({ ...q, t: ABC[i] })) }) + bins(p.b.bins),
     key: p.b.bins
       .map(
@@ -274,7 +279,7 @@ const HANDS = {
       )
       .join('. '),
   }),
-  'bins sort': (p) => !hasColor(p.b) && { ask: 'Draw a line from each one to its box.', body: pic(bare(p.b)), key: 'look at them together' },
+  'bins sort': (p) => !hasColor(p.b) && { ask: pi('bins.line', 'Draw a line from each one to its box.'), body: pic(bare(p.b)), key: pi('bins.key', 'look at them together') },
 };
 HANDS['cards move'] = (p) =>
   p.b.mode === 'sort'

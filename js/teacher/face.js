@@ -1,6 +1,7 @@
 // face.js: Professor Burpington and Blip as flat drawings, matching the 3D cast (cast.js): teal, gold glasses, white hair, red bow tie; and orange with a propeller cap.
 // A lesson that already shows the 3D teacher passes its own `teacher` to the talk screen and these stay hidden.
 // Moods: happy, think, wow, burp, kind, silly. css/teacher.css moves the parts.
+import { t } from '../i18n.js';
 const INK = '#1c2340',
   TEAL = '#12a594',
   DEEP = '#0b7d72',
@@ -21,7 +22,7 @@ function mouths(x, y, w, teeth) {
   <g class="m m-open">${hole(34)}</g><g class="m m-burp">${hole(52)}</g>${teeth}</g>`;
 }
 const spikes = 'M96 46l-10 -26 22 12 8 -26 18 20 16 -26 16 26 18 -20 8 26 22 -12 -10 26z';
-export const professor = () => `<svg class="fc fc-prof" viewBox="0 0 300 312" role="img" aria-label="Professor Burpington">
+export const professor = () => `<svg class="fc fc-prof" viewBox="0 0 300 312" role="img" aria-label="${t('face.professor', 'Professor Burpington')}">
   <ellipse cx="150" cy="300" rx="100" ry="9" fill="${INK}" opacity=".16"/><g class="fc-body">
   ${box(92, 262, 48, 36, 14, TEAL)}${box(160, 262, 48, 36, 14, TEAL)}${box(78, 236, 144, 40, 18, '#33458f')}
   <g class="fc-armL">${box(38, 180, 42, 50, 20, '#fff4e0')}${box(42, 216, 34, 34, 16, TEAL)}</g><g class="fc-armR">${box(220, 180, 42, 50, 20, '#fff4e0')}${box(224, 216, 34, 34, 16, TEAL)}</g>
@@ -43,7 +44,7 @@ export const professor = () => `<svg class="fc fc-prof" viewBox="0 0 300 312" ro
   <g class="fc-rings" fill="none" stroke="#7ddc4a" stroke-width="7" stroke-linecap="round"><path d="M262 128q16 18 0 38M280 116q26 32 0 62M38 128q-16 18 0 38M20 116q-26 32 0 62"/></g></svg>`;
 
 export const blip =
-  () => `<svg class="fc fc-blip" viewBox="0 0 160 172" role="img" aria-label="Blip"><ellipse cx="80" cy="164" rx="46" ry="6" fill="${INK}" opacity=".16"/><g class="fc-body">
+  () => `<svg class="fc fc-blip" viewBox="0 0 160 172" role="img" aria-label="${t('face.blip', 'Blip')}"><ellipse cx="80" cy="164" rx="46" ry="6" fill="${INK}" opacity=".16"/><g class="fc-body">
   ${box(48, 144, 27, 18, 8, TEAL)}${box(85, 144, 27, 18, 8, TEAL)}${box(44, 112, 72, 40, 17, '#f4f6fb')}<path d="M44 124h72M44 138h72" stroke="#2f7de0" stroke-width="7"/>
   <g class="fc-face"><path d="M26 66q-18 -4 -14 -24q16 4 20 14zM134 66q18 -4 14 -24q-16 4 -20 14z" fill="#e8cf9c"/>${box(22, 38, 116, 88, 34, '#f08a2c')}
   ${eye(56, 78, 20, '#3a86e8')}${eye(104, 78, 20, '#3a86e8')}<ellipse cx="80" cy="92" rx="8" ry="6" fill="#c9481d"/><circle cx="33" cy="98" r="7" fill="#e5532f" opacity=".6"/>

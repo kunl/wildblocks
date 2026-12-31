@@ -1,5 +1,6 @@
 // parent.js: Dad's page for the AI teacher. It opens behind the grown-up gate (screens.js, gateGrown).
 //   parentPage(screenElement, { back })    noteBox(element) shows the weekly note on its own, for the main grown-ups page.
+import { t } from '../i18n.js';
 import { esc } from '../ui.js';
 import { cur, getBrain } from '../save.js';
 import { SKILLS } from '../math.js';
@@ -25,6 +26,7 @@ const LINKS = {
 const a = (k, t) => `<a href="${LINKS[k]}" target="_blank" rel="noopener noreferrer">${t}</a>`,
   when = (t) => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const MODE = { explain: 'Help with', ask: 'Asked', blip: 'Taught Blip', story: 'Story', lesson: 'Lesson' };
+const modeLbl = (k) => t(`parent.mode.${k}`, MODE[k] || 'Talk');
 
 export function parentPage(host, { back } = {}) {
   const grade = gradeNow(),
@@ -73,19 +75,19 @@ export function parentPage(host, { back } = {}) {
       draw();
     });
     on('#atry', (b) => {
-      if (!hasEars()) return say('#amsay', 'This browser cannot listen here. Typing works, and so does the microphone on the keyboard.', false);
-      say('#amsay', 'Say yes if you are asked, then say a few words.');
+      if (!hasEars()) return say('#amsay', t('parent.micNoBrowser', 'This browser cannot listen here. Typing works, and so does the microphone on the keyboard.'), false);
+      say('#amsay', t('parent.micPrompt', 'Say yes if you are asked, then say a few words.'));
       b.disabled = true;
       hear({
-        onText: (t) => say('#amsay', `I hear: ${t}`),
+        onText: (heard) => say('#amsay', t('parent.micHear', 'I hear: {t}', { t: heard })),
         onEnd: async (t, why) => {
           b.disabled = false;
           const ok = !!t || (why !== 'no' && (await checkMic()));
           const text = t
-            ? `It works. It heard: "${t}".`
+            ? t('parent.micWorks', 'It works. It heard: "{heard}".', { heard: t })
             : ok
-              ? 'You are allowed, but it heard nothing. Try once more, a bit louder.'
-              : 'The microphone is not allowed here, so typing it is.';
+              ? t('parent.micEmpty', 'You are allowed, but it heard nothing. Try once more, a bit louder.')
+              : t('parent.micDenied', 'The microphone is not allowed here, so typing it is.');
           say('#amsay', text, !!t);
         },
       });
@@ -96,8 +98,8 @@ export function parentPage(host, { back } = {}) {
       say(
         '#aon',
         +b.dataset.stays
-          ? 'Good. From now on he is on by himself when you open the page.'
-          : 'Then tap On each time you open the page. Until you do, there is the built-in help.',
+          ? t('parent.staysOn', 'Good. From now on he is on by himself when you open the page.')
+          : t('parent.staysOff', 'Then tap On each time you open the page. Until you do, there is the built-in help.'),
         true,
       );
     });
@@ -116,13 +118,13 @@ export function parentPage(host, { back } = {}) {
     let sure = 0;
     on('#arm', (b) => {
       if (!sure++) {
-        b.textContent = 'Tap again to remove it';
+        b.textContent = t('parent.removeAgain', 'Tap again to remove it');
         return;
       }
       A.removeKey();
       A.setSettings({ on: 0 });
       draw();
-      say('#aon', 'The key is gone from this device. To be safe, delete it in the Claude Console too.', true);
+      say('#aon', t('parent.keyGone', 'The key is gone from this device. To be safe, delete it in the Claude Console too.'), true);
     });
     on('[data-tag]', (b) => {
       A.setSettings({ topics: A.settings().topics.filter((t) => t !== b.dataset.tag) });
@@ -137,17 +139,17 @@ export function parentPage(host, { back } = {}) {
         if (!t) return;
         const s = A.setSettings({ topics: [...A.settings().topics, t] });
         draw();
-        say('#atsay', s.topics.length > n ? `Added ${t}.` : 'That one is not on the menu for a math game. Try another.', s.topics.length > n);
+        say('#atsay', s.topics.length > n ? t('parent.topicAdded', 'Added {t}.', { t }) : t('parent.topicBad', 'That one is not on the menu for a math game. Try another.'), s.topics.length > n);
       };
     let clear = 0;
     on('#aclear', (b) => {
       if (!clear++) {
-        b.textContent = 'Tap again to clear them all';
+        b.textContent = t('parent.clearAgain', 'Tap again to clear them all');
         return;
       }
       const kept = A.clearTalks();
       draw();
-      if (kept) say('#acsay', 'Cleared. The note at the top of this page stays until you have read it.', null);
+      if (kept) say('#acsay', t('parent.cleared', 'Cleared. The note at the top of this page stays until you have read it.'), null);
     });
     const box = $(host, '#anote');
     if (box) noteBox(box);
@@ -157,8 +159,8 @@ export function parentPage(host, { back } = {}) {
     say(
       '#aon',
       claude
-        ? 'Asking him one small question. Claude may ask for your permission now: that is this. The answer can take a minute.'
-        : 'Asking him one small question...',
+        ? t('parent.testClaude', 'Asking him one small question. Claude may ask for your permission now: that is this. The answer can take a minute.')
+        : t('parent.testAsk', 'Asking him one small question...'),
     );
     for (const b of host.querySelectorAll('#atest, [data-on]')) b.disabled = true;
     const r = await A.testPower();
@@ -168,16 +170,16 @@ export function parentPage(host, { back } = {}) {
       // only he can tell: a page can not see whether Claude asked
       $(host, '#aon').insertAdjacentHTML(
         'afterend',
-        `<div class="card2"><p><b>Did Claude ask for your permission again just now?</b></p><div class="opt"><button data-stays="1">No, it just worked</button><button data-stays="0">Yes, it asked</button></div></div>`,
+        `<div class="card2"><p><b>${t('parent.permAsk', 'Did Claude ask for your permission again just now?')}</b></p><div class="opt"><button data-stays="1">${t('parent.permNo', 'No, it just worked')}</button><button data-stays="0">${t('parent.permYes', 'Yes, it asked')}</button></div></div>`,
       );
       wire();
     }
-    const slow = r.ok && r.secs * 1000 > A.SAY_MS && !claude ? ' That is slow. When he is this slow in the game, the built-in help takes over.' : '';
+    const slow = r.ok && r.secs * 1000 > A.SAY_MS && !claude ? t('parent.testSlow', ' That is slow. When he is this slow in the game, the built-in help takes over.') : '';
     say(
       '#aon',
       r.ok
-        ? `It works, and it is on now. It took ${r.secs} seconds. He said: "${r.say}"${slow}`
-        : `${A.aiOn() ? 'He is still on, but this test did not work.' : 'It is off.'} ${r.say}`,
+        ? t('parent.testOk', 'It works, and it is on now. It took {secs} seconds. He said: "{said}"{slow}', { secs: r.secs, said: r.say, slow })
+        : t('parent.testFail', '{status} {say}', { status: A.aiOn() ? t('parent.testStillOn', 'He is still on, but this test did not work.') : t('parent.testOff', 'It is off.'), say: r.say }),
       r.ok,
     );
   }
@@ -219,9 +221,9 @@ function page(grade) {
       : p === 'fake'
         ? 'Pretend AI for testing.'
         : 'On.');
-  return `<div class="pg ai-page"><div class="row"><h1 class="sp">The AI teacher</h1><button class="btn sm" id="aback">Back</button></div>${notes(T)}
+  return `<div class="pg ai-page"><div class="row"><h1 class="sp">${t('parent.aiTitle', 'The AI teacher')}</h1><button class="btn sm" id="aback">${t('Back', 'Back')}</button></div>${notes(T)}
   <p>With this on, Professor Burpington can talk with ${esc(kid)} about math and how things work. "Help me" turns into a real talk about the problem that went wrong. On the map and in school there is
-    a button to ask the Professor anything, get a story problem with ${esc(kid)} in it, or get a small lesson on any math topic. In lessons, ${esc(kid)} can teach Blip out loud.</p>
+    a button to ask${t(' the Professor', ' the Professor')} anything, get a story problem with ${esc(kid)} in it, or get a small lesson on any math topic. In lessons, ${esc(kid)} can teach Blip out loud.</p>
   <p>Without it, "Help me" still works on every problem, with our own steps and taps only. Then there is no typing and no microphone anywhere.</p>
   <p>The game checks the numbers the AI writes before he sees them. What it finds wrong or cannot read goes back once, and after that he gets the built-in help. It catches nearly all
     mistakes, not every one.</p>
@@ -238,13 +240,13 @@ function page(grade) {
         )
   }<p class="say" id="aon" aria-live="polite"></p>
   ${p === 'claude' || st.why === 'denied' ? '' : keyPart()}
-  <h2>Which teacher</h2><div class="ai-models">${A.MODELS.map((x) => {
+  <h2>${t('parent.whichTeacher', 'Which teacher')}</h2><div class="ai-models">${A.MODELS.map((x) => {
     const c = A.perQuestion(x.id, grade);
     return `<button class="ai-model ${x.id === m.id ? 'on' : ''}" data-model="${x.id}"><b>${x.label}</b><em>${p === 'claude' ? '' : `about ${money(c.usd * 40)} for 40 questions`}</em>
       <small>${x.note}</small></button>`;
   }).join('')}</div>
   ${p === 'claude' ? '' : `<p>${costWords(per)} One question is one time he answers or asks, so a talk is about six.</p>`}
-  <h2>Daily limit</h2><p>Questions a day</p>${opt(
+  <h2>${t('parent.dailyLimit', 'Daily limit')}</h2><p>${t('parent.questionsDay', 'Questions a day')}</p>${opt(
     'q',
     [
       [15, '15'],
@@ -267,7 +269,7 @@ function page(grade) {
           s.capUSD,
         )}`
   }
-  <div class="card2"><b>Today</b><p>${u.q} of ${s.capQ} questions</p><div class="ai-bar">
+  <div class="card2"><b>${t('Today', 'Today')}</b><p>${u.q} of ${s.capQ} questions</p><div class="ai-bar">
     <i class="${u.q >= s.capQ ? 'full' : ''}" style="width:${Math.min(100, s.capQ ? (u.q / s.capQ) * 100 : 100)}%"></i>
     </div>${
       p === 'claude'
@@ -275,12 +277,12 @@ function page(grade) {
         : `<p>${money(u.usd)} of ${money(s.capUSD)}</p><div class="ai-bar">
     <i class="${u.usd >= s.capUSD ? 'full' : ''}" style="width:${Math.min(100, s.capUSD ? (u.usd / s.capUSD) * 100 : 100)}%"></i>
     </div>`
-    }<small>All time: ${u.all.q} questions${p === 'claude' ? '' : `, ${money(u.all.usd)}`}. Today the checker sent ${u.back} answer${u.back === 1 ? '' : 's'} back before he saw
+    }<small>All time: ${u.all.q} questions${p === 'claude' ? '' : `, ${money(u.all.usd)}`}. ${t('Today', 'Today')} the checker sent ${u.back} answer${u.back === 1 ? '' : 's'} back before he saw
       ${u.back === 1 ? 'it' : 'them'}. The meter lives in this browser. The Claude Console has the exact bill.</small></div>
-  <h2>What his stories can be about</h2><p>Tap one to take it off.</p>
-    <div class="ai-tags">${s.topics.map((t) => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join('') || 'Nothing here yet.'}</div><form class="row" id="atopic">
-    <input type="text" maxlength="30" placeholder="Add one, like trains" aria-label="Add a topic" style="max-width:300px"><button class="btn sm">Add</button></form><p class="say" id="atsay"></p>
-  <h2>Microphone</h2>
+  <h2>${t('parent.storiesAbout', 'What his stories can be about')}</h2><p>Tap one to take it off.</p>
+    <div class="ai-tags">${s.topics.map((t) => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join('') || t('parent.nothingTopics', 'Nothing here yet.')}</div><form class="row" id="atopic">
+    <input type="text" maxlength="30" placeholder="${t('parent.addTopicPh', 'Add one, like trains')}" aria-label="${t('parent.addTopic', 'Add a topic')}" style="max-width:300px"><button class="btn sm">${t('parent.add', 'Add')}</button></form><p class="say" id="atsay"></p>
+  <h2>${t('parent.microphone', 'Microphone')}</h2>
     <p>It listens only while he holds the button, or from one tap to the next. The listening is done by the browser, and some browsers send the sound to Apple or Google to turn it into
       words. The game keeps the words, never the sound.</p>${opt(
         'mic',
@@ -292,22 +294,22 @@ function page(grade) {
       )}
     <p>The microphone button shows up for ${esc(kid)} only after you have tried it here. The first time, the browser asks for permission, and that question should come to you.</p>
     <div class="opt"><button id="atry">Try the microphone</button></div><p class="say" id="amsay" aria-live="polite"></p>
-  <h2>This week, in plain words</h2><div id="anote"></div>
-  <h2>His talks</h2>
+  <h2>${t('parent.weekNote', 'This week, in plain words')}</h2><div id="anote"></div>
+  <h2>${t('parent.hisTalks', 'His talks')}</h2>
     <p>Math talks are kept on this device only, the last 200. The talk screen tells him that Mom and Dad can read
       them. What he types or says is kept only when it is plainly about math. Everything else is not kept anywhere.</p>${
         M.length
           ? `${M.slice(0, 60)
               .map(talk)
               .join('')}${M.length > 60 ? `<p>And ${M.length - 60} older ones.</p>` : ''}<div class="opt"><button id="aclear">Clear all talks</button></div>`
-          : '<p>None yet.</p>'
+          : `<p>${t('parent.noneYet', 'None yet.')}</p>`
       }<p class="say" id="acsay"></p>
-  <h2>If he says something serious</h2>
+  <h2>${t('parent.serious', 'If he says something serious')}</h2>
     <p>The game looks for words about being hurt, scared, sad, alone or in danger, and the AI looks too. Then the lesson stops, a calm page tells him to go to a grown-up he trusts, and a note
-      stands at the top of this page, with a mark on the Grown-ups button. The note is always the same, and the words are never kept, so that kids always feel safe asking for help.
+      stands at the top of this page, with a mark on the ${t('Grown-ups', 'Grown-ups')} button. The note is always the same, and the words are never kept, so that kids always feel safe asking for help.
       Neither one catches everything, and sometimes it will be nothing. The game cannot call or message you.</p>
     <div class="opt"><button id="ahelp">See the page he can show you</button></div>
-  <h2>What is sent</h2>
+  <h2>${t('parent.whatSent', 'What is sent')}</h2>
     <p>His hero name, grade, the problem, his last few answers, and what he types or says. Not his save, and nothing else about your family. If you named his hero with his real first
       name, that name goes along, so a made-up one is better. ${keeps()} ${a('data', 'How Anthropic handles data')}</p></div>`;
 }
@@ -353,7 +355,7 @@ const OWN = '<em>(not about math, so not kept)</em>';
 const mark = (t) => (t.flag === 'note' ? ', a note' : '');
 const talk = (t) =>
   `<details class="ai-talk">
-    <summary>${esc(MODE[t.mode] || 'Talk')} ${esc(t.about || '')} <em>${esc(when(t.at))}${t.hero ? `, ${esc(t.hero)}` : ''}${mark(t)}</em></summary>
+    <summary>${esc(modeLbl(t.mode))} ${esc(t.about || '')} <em>${esc(when(t.at))}${t.hero ? `, ${esc(t.hero)}` : ''}${mark(t)}</em></summary>
     <div>${(t.lines || [])
       .map((l) => {
         const name = l.who === 'child' ? 'Him' : l.who === 'blip' ? 'Blip' : 'Burpington',

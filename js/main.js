@@ -1,4 +1,5 @@
 // main.js: start up and the frame loop.
+import { initI18n } from './i18n.js';
 import { G, H, initView, initInput, readMove, tickCore, view, camera } from './core.js';
 import { ui, $ } from './ui.js';
 import { startAudio, suspend, audio } from './audio.js';
@@ -41,6 +42,7 @@ function loop(now) {
   const s = cur(); if (s && (G.mode === 'stage' || G.home) && !G.paused) { G.session = (G.session || 0) + raw; acc += raw * 1000; if (acc > 5000) { const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; s.stat.ms += acc; s.stat.days[k] = (s.stat.days[k] || 0) + acc; acc = 0; } }
 }
 async function boot() {
+  await initI18n();
   watchTurn();
   try { if (window.self !== window.top) document.documentElement.classList.add('framed'); } catch { document.documentElement.classList.add('framed'); }
   const c = $('#game'); try { initView(c); } catch (e) { $('#loading').innerHTML = '<b>Oh no!</b><p>This device cannot draw 3D. Try a newer iPad, phone or computer.</p>'; return; }

@@ -1,6 +1,7 @@
 // paper_pages.js: one week on paper. Four pages of about 15 minutes, from 2nd grade on a fifth one with long written work, and an answer page.
 //   const pages = await weekPages('2-13', { host, S, name, seed })   -> [{ id: 'd1', title, el }, ..., { id: 'd5' }, { id: 'key' }]
 // host must be in the document: a page is filled until it is full, so somebody has to measure it.
+import { t, tr, isZh } from '../i18n.js';
 import { fresh, lesson } from './days.js';
 import { load, week as planWeek, weeks, GRADE_NAMES } from './plan.js';
 import { reviewList } from './state.js';
@@ -9,10 +10,11 @@ import { OOPS } from './gen/whys.js';
 import { puzzleFor, puzzleName, make } from './puzzles.js';
 import { paperItem, text } from './paper_items.js';
 import { picture, fitPictures, face, traceRow, writingLine, line, esc, BLANK } from './paper_art.js';
-import { JOKES, TIPS, named, openQuestion } from './paper_words.js';
+import { jokeAt, tipAt, named, openQuestion } from './paper_words.js';
 import { practiceGens, workCard, practiceTip } from './paper_practice.js';
 
-const DAY = ['', 'New Idea', 'Draw It', 'Story Day', 'Mix and Puzzle', 'Pencil Power'];
+const DAY_EN = { 1: 'New Idea', 2: 'Draw It', 3: 'Story Day', 4: 'Mix and Puzzle', 5: 'Pencil Power' };
+const dayTitle = (i) => t(`paper.dayTitle${i}`, DAY_EN[i] || '');
 const COUNT = [[0], [0, 4, 4, 3, 2], [0, 5, 4, 3, 3], [0, 8, 6, 4, 4], [0, 8, 6, 4, 4], [0, 8, 6, 4, 4], [0, 8, 6, 4, 4]]; // [grade + 1][day]: most problems on a page
 const FACTS = [9, 12, 20, 20, 20, 20];
 // Numbers to trace, week by week, in kindergarten and in 1st grade: they belong to what the week is about.
@@ -85,7 +87,7 @@ export async function weekPages(id, o) {
     return p;
   });
   return [
-    ...pages.map((p) => ({ id: 'd' + p.day, title: `Day ${p.day}`, el: p.el, key: p.key })),
+    ...pages.map((p) => ({ id: 'd' + p.day, title: t('paper.dayLabel', 'Day {n}', { n: p.day }), el: p.el, key: p.key })),
     { id: 'key', title: 'Answers', el: keyPage(c, pages) },
   ];
 }
@@ -95,10 +97,10 @@ function sheet(c, day) {
   const { w, g } = c,
     el = node(
       `<section class="pp g${g}" data-day="${day}"><header>${face(day % 2 ? 'prof' : 'blip', 0.72)}<div
-        class="ph"><b>${esc(w.title)}</b><span>${GRADE_NAMES[g]}, week ${w.week}. Day ${day}: ${DAY[day]}</span></div><div
-          class="who"><span>Name<u>${esc(c.o.name || '')}</u></span><span>Date<u></u></span></div></header><main></main><footer></footer></section>`,
+        class="ph"><b>${esc(w.title)}</b><span>${t('paper.headerLine', '{grade}, week {week}. Day {day}: {title}', { grade: GRADE_NAMES[g], week: w.week, day, title: dayTitle(day) })}</span></div><div
+          class="who"><span>${t('paper.name', 'Name')}<u>${esc(c.o.name || '')}</u></span><span>${t('paper.date', 'Date')}<u></u></span></div></header><main></main><footer></footer></section>`,
     );
-  const [who, say] = day === 3 && w.joke ? ['p', w.joke] : JOKES[(c.n + day) % JOKES.length]; // the bottom comes first, so that the middle knows its room
+  const [who, say] = day === 3 && w.joke ? ['p', tr(w.joke)] : jokeAt(c.n + day); // the bottom comes first, so that the middle knows its room
   el.querySelector('footer').append(
     node(`<div class="joke">${face(who === 'b' ? 'blip' : 'prof', 0.42)}<span>${esc(say)}</span><em>wk ${c.id}</em></div>`),
   );
@@ -175,7 +177,7 @@ function dayOne(c, p) {
   if (g < 2)
     put(
       p,
-      `<div class="it full trace"><small>Trace it. Then write it alone.</small>${TRACE[g][w.week - 1].map((n) => traceRow(n, 7.4, g ? 0.6 : 0.8, String(n).length > 2 ? 2 : 3)).join('')}</div>`,
+      `<div class="it full trace"><small>${t('paper.traceHint', 'Trace it. Then write it alone.')}</small>${TRACE[g][w.week - 1].map((n) => traceRow(n, 7.4, g ? 0.6 : 0.8, String(n).length > 2 ? 2 : 3)).join('')}</div>`,
     );
   fillUp(c, p, mixed([...w.together, ...w.solo, ...w.test.slice(0, 6), ...again(w.solo, 2)]), COUNT[g + 1][1]);
 }
@@ -183,9 +185,9 @@ function dayTwo(c, p) {
   const { w, g } = c,
     own = (w.week + w.grade) % 2, // one week an open question, the next week the big idea
     lines = Array.from({ length: Math.min(4, g < 3 ? g + 1 : g) }, () => writingLine(g < 2 ? 0.44 : 0.36)).join(''),
-    todo = own ? openQuestion(w) : "Draw a picture of this week's idea, so that even Blip gets it.",
-    last = `<div class="it full p-open"><b>${own ? 'Your turn' : 'Draw the big idea'}.</b> ${text(todo)}<div class="p-draw"></div></div>`,
-    blip = `<div class="tell">${face('blip', 0.62)}<div><b>Blip asks:</b> ${text(w.explain)}</div></div>`,
+    todo = own ? openQuestion(w) : t('paper.drawWeekIdea', "Draw a picture of this week's idea, so that even Blip gets it."),
+    last = `<div class="it full p-open"><b>${own ? t('paper.yourTurn', 'Your turn') : t('paper.drawBigIdea', 'Draw the big idea')}.</b> ${text(todo)}<div class="p-draw"></div></div>`,
+    blip = `<div class="tell">${face('blip', 0.62)}<div><b>${t('paper.blipAsks', 'Blip asks:')}</b> ${text(w.explain)}</div></div>`,
     teach = `<div class="it full p-open">${blip}${lines}</div>`;
   const keep = [put(p, teach), put(p, last)].filter(Boolean);
   keep.forEach((e) => {
@@ -204,7 +206,7 @@ function halve(p, last) {
 function dayThree(c, p) {
   const { w, g } = c,
     most = COUNT[g + 1][3],
-    life = w.life && node(`<div class="life"><i></i><div><b>Real world mission.</b> ${text(w.life)}</div></div>`);
+    life = w.life && node(`<div class="life"><i></i><div><b>${t('paper.realWorld', 'Real world mission.')}</b> ${text(w.life)}</div></div>`);
   if (life) p.foot.prepend(life);
   const gens = [...w.story, ...again(w.story, 2), ...w.solo];
   for (const q of gens) {
@@ -214,8 +216,8 @@ function dayThree(c, p) {
     const plain = it.p.mode === 'num' && !it.p.b,
       unit = it.p.unit && it.p.unit !== '°' ? ` ${esc(it.p.unit)}` : '';
     const html = plain
-      ? `<div class="it full p-story"><b class="no">${p.key.length + 1}</b><div class="in"><div class="p-q">${text(it.p.ask)}</div><div class="p-draw"><small>Draw it.</small></div><div
-        class="ans">${g > 0 ? `<span>${g > 2 ? 'Work' : 'Number sentence'}${BLANK.replace('p-gap', 'p-gap long')}</span>` : ''}<span>Answer${BLANK}${unit}</span></div></div></div>`
+      ? `<div class="it full p-story"><b class="no">${p.key.length + 1}</b><div class="in"><div class="p-q">${text(it.p.ask)}</div><div class="p-draw"><small>${t('paper.drawIt', 'Draw it.')}</small></div><div
+        class="ans">${g > 0 ? `<span>${g > 2 ? t('paper.work', 'Work') : t('paper.numberSentence', 'Number sentence')}${BLANK.replace('p-gap', 'p-gap long')}</span>` : ''}<span>${t('paper.answer', 'Answer')}${BLANK}${unit}</span></div></div></div>`
       : problem({ ...it, wide: true }, p.key.length + 1);
     if (!put(p, html)) break;
     p.key.push(it);
@@ -231,14 +233,14 @@ function dayFour(c, p) {
   if (list.length) {
     put(
       p,
-      `<div class="it full qf"><b>Quick facts.</b> <small>${g < 2 ? '' : 'How many do you just know? '}Put a dot next to the ones you had to count.</small><div
+      `<div class="it full qf"><b>${t('paper.quickFacts', 'Quick facts.')}</b> <small>${g < 2 ? '' : t('paper.justKnow', 'How many do you just know? ')}${t('paper.dotCounted', 'Put a dot next to the ones you had to count.')}</small><div
         class="p-grid">${list.map((f, i) => `<span><i>${ABC[i] || ''}</i>${line(f.ask)}</span>`).join('')}</div></div>`,
     );
     p.facts = list;
   }
   const who = face(['frog', 'whale', 'slime', 'burp'][w.week % 4], 0.6),
-    top = `<div class="pt">${who}<div><b>Monster Puzzle: ${puzzleName(gen[0])}</b><div>${text(q.tale)}</div></div></div>`,
-    hint = `<div class="hint"><span>Hint: ${text(q.steps[0].say)}</span></div>`,
+    top = `<div class="pt">${who}<div><b>${t('paper.monsterPuzzle', 'Monster Puzzle')}: ${puzzleName(gen[0])}</b><div>${text(q.tale)}</div></div></div>`,
+    hint = `<div class="hint"><span>${t('paper.hint', 'Hint')}: ${text(q.steps[0].say)}</span></div>`,
     pz = node(`<div class="it full puzzle">${top}<div class="in">${it.html}</div>${hint}</div>`);
   halve(p, [pz]);
   p.main.classList.add('puzzled');
@@ -257,7 +259,7 @@ function dayFour(c, p) {
 // Long written work on squared paper: as many as fit, side by side.
 function dayFive(c, p) {
   const { w, g } = c;
-  put(p, `<div class="cap full"><b>Pencil Power!</b> <small>${practiceTip(w)}</small></div>`);
+  put(p, `<div class="cap full"><b>${t('paper.pencilPower', 'Pencil Power!')}</b> <small>${practiceTip(w)}</small></div>`);
   let miss = 0,
     left = null; // a card that waits for its neighbour
   const add = (it) => {
@@ -313,7 +315,7 @@ export function ideaBox(w) {
     size = WIDE.has(b.k) ? { k: 0.0076, max: 3.9, high: 2.1 } : { k: 0.0062, max: 3, high: 1.35 },
     words = (w.words || []).slice(0, 2).map(([a, m]) => `<b>${esc(a)}</b>: ${esc(m)}`),
     art = b.k ? `<figure>${picture(b, size)}${cap ? `<figcaption>${text(cap)}</figcaption>` : ''}</figure>` : '',
-    say = `<b>The big idea</b><p>${text(w.big)}</p>${words.length ? `<p class="words">${words.join('<br>')}</p>` : ''}`;
+    say = `<b>${t('paper.bigIdea', 'The big idea')}</b><p>${text(w.big)}</p>${words.length ? `<p class="words">${words.join('<br>')}</p>` : ''}`;
   return `<div class="idea full"><div>${say}</div>${art}</div>`;
 }
 function facts(c, n) {
@@ -399,10 +401,10 @@ function dayKey(p, tip) {
   const small = p.key.every((it) => !isPic(it.key) && it.key.length < 12), // short answers fit side by side
     quick = (p.facts || []).map((f, i) => `<i>${ABC[i]}</i> ${text(String(f.ans))}`).join('  '),
     list = p.key.map((it) => `<li>${shown(it.key)}</li>`).join(''),
-    more = p.puzzle ? p.puzzle.q.steps.slice(1, -1).map((s) => `Next hint: ${text(s.say)}`) : [],
+    more = p.puzzle ? p.puzzle.q.steps.slice(1, -1).map((s) => `${t('paper.nextHint', 'Next hint:')} ${text(s.say)}`) : [],
     pz = p.puzzle ? `<div class="kp"><b>${p.puzzle.name}</b><div>${shown(p.puzzle.it.key)}</div><small>${more.join(' ')}</small></div>` : '';
-  return `<div class="kd"><h3>Day ${p.day}: ${DAY[p.day]}</h3>${quick ? `<p class="kf">Facts: ${quick}</p>` : ''}
-    <ol${small ? ' class="two"' : ''}>${list}</ol>${pz}<p class="tip"><b>Tip:</b> ${esc(tip)}</p></div>`;
+  return `<div class="kd"><h3>${t('paper.dayHeading', 'Day {day}: {title}', { day: p.day, title: dayTitle(p.day) })}</h3>${quick ? `<p class="kf">${t('paper.factsLabel', 'Facts:')} ${quick}</p>` : ''}
+    <ol${small ? ' class="two"' : ''}>${list}</ol>${pz}<p class="tip"><b>${t('paper.tipLabel', 'Tip:')}</b> ${esc(tip)}</p></div>`;
 }
 function keyPage(c, pages) {
   const { w, g } = c,
@@ -415,19 +417,23 @@ function keyPage(c, pages) {
       .slice(0, 2)
       .map((n) => planWeek(n))
       .filter(Boolean)
-      .map((n) => `week ${n.week}${n.grade === g ? '' : ` of ${GRADE_NAMES[n.grade]}`} (${n.title})`);
+      .map((n) => t('paper.weekOf', 'week {w}{of} ({title})', {
+        w: n.week,
+        of: n.grade === g ? '' : t('paper.ofGrade', ' of {g}', { g: GRADE_NAMES[n.grade] }),
+        title: n.title,
+      }));
   const top = [
-      `<b>This week in one line.</b> ${text(w.big)}`,
-      why.length && `<b>If an answer is off, look for this:</b> ${why.map(esc).join('; or ')}.`,
-      needs.length && `<b>If the whole page is hard,</b> go back to ${needs.map(esc).join(', or ')}. No shame in that.`,
+      `<b>${t('paper.weekOneLine', 'This week in one line.')}</b> ${text(w.big)}`,
+      why.length && `<b>${t('paper.offAnswer', 'If an answer is off, look for this:')}</b> ${why.map(esc).join('; or ')}.`,
+      needs.length && `<b>${t('paper.pageHard', 'If the whole page is hard,')}</b> ${t('paper.goBack', 'go back to {list}. No shame in that.', { list: needs.map(esc).join(', or ') })}`,
     ].filter(Boolean),
-    name = `<b>Answers for the grown-up</b><span>${GRADE_NAMES[g]}, week ${w.week}: ${esc(w.title)}</span>`,
-    end = esc(named('About 15 minutes a day. If he is still happy after that, great. If not, stop. The page will wait.', c.o.name));
+    name = `<b>${t('paper.answersGrown', 'Answers for the grown-up')}</b><span>${t('paper.keyHeader', '{grade}, week {week}: {title}', { grade: GRADE_NAMES[g], week: w.week, title: esc(w.title) })}</span>`,
+    end = esc(isZh() ? t('paper.about15', 'About 15 minutes a day. If he is still happy after that, great. If not, stop. The page will wait.') : named(t('paper.about15', 'About 15 minutes a day. If he is still happy after that, great. If not, stop. The page will wait.'), c.o.name));
   const el = node(`<section class="pp p-key g${g}"><header>${face('prof', 0.62)}<div class="ph">${name}</div></header>
     <main><div class="top">${top.map((t) => `<p>${t}</p>`).join('')}</div><div class="cols"></div></main>
     <footer><div class="joke">${face('blip', 0.42)}<span>${end}</span><em>wk ${c.id}</em></div></footer></section>`);
   const cols = el.querySelector('.cols');
-  for (const p of pages) cols.append(node(dayKey(p, named(TIPS[p.day - 1][(w.week + g) % TIPS[p.day - 1].length], c.o.name))));
+  for (const p of pages) cols.append(node(dayKey(p, tipAt(p.day, w.week + g, c.o.name))));
   c.host.append(el);
   fitPictures(el);
   return el;

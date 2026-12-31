@@ -3,6 +3,7 @@
 import { sceneOf, together } from './scene.js';
 import { G } from '../core.js';
 import { ui, $, esc, I } from '../ui.js';
+import { t } from '../i18n.js';
 import { cur, saveNow, getBrain } from '../save.js';
 import { sfx, stopMusic, hush as hushGame } from '../audio.js';
 import * as M from '../models.js';
@@ -87,8 +88,8 @@ function clock(on) {
 const page = (html) => ui.screen(html, 'school');
 // A screen with the teacher on the left and a paper card on the right, like a lesson, but for buttons and prizes.
 function stand(html, cls = '') {
-  page(`<div class="sc ${cls}"><div class="sc-top"><button class="sc-ic" id="out" aria-label="Back">${I.left}</button>` +
-    `${weekStars()}${hooks.ask ? `<button class="sc-ic sc-askme" id="askme" aria-label="Ask the Professor">${ASK}</button>` : ''}</div><div class="sc-bub" hidden><p></p>` +
+  page(`<div class="sc ${cls}"><div class="sc-top"><button class="sc-ic" id="out" aria-label="${t('school.back', 'Back')}">${I.left}</button>` +
+    `${weekStars()}${hooks.ask ? `<button class="sc-ic sc-askme" id="askme" aria-label="${t('school.askProf', 'Ask the Professor')}">${ASK}</button>` : ''}</div><div class="sc-bub" hidden><p></p>` +
       `</div><main class="sc-card">${/class="fin/.test(html) ? '<div class="sunray"></div>' : ''}${html}</main></div>`);
   $('#out').onclick = () => leave();
   if (hooks.ask) $('#askme').onclick = () => hooks.ask();
@@ -97,7 +98,7 @@ function stand(html, cls = '') {
 // A star for every school day of this week. It fills when he was here. Nothing to see before the first day.
 function weekStars() {
   const S = school.S, l = S.g < 0 ? [] : st.thisWeek(S).filter((d) => d.school || d.secs > 60), n = l.filter((d) => d.secs > 60).length;
-  return l.length ? `<div class="sc-days" role="img" aria-label="${n} of ${l.length} stars this week">${l.map((d) => `<i class="${d.secs > 60 ? 'did' : ''} ${d.today ? 'today' : ''}">${I.star}</i>`).join(
+  return l.length ? `<div class="sc-days" role="img" aria-label="${t('school.weekStars', `${n} of ${l.length} stars this week`, { n, total: l.length })}">${l.map((d) => `<i class="${d.secs > 60 ? 'did' : ''} ${d.today ? 'today' : ''}">${I.star}</i>`).join(
     '')}</div>` : '';
 }
 // The teacher says something on a screen that is not a lesson.
@@ -152,9 +153,9 @@ async function grow(box, part, next) {
 // Under the tree: which idea it is, how far he is this week, and one big button.
 function todayBar(id) {
   const S = school.S, w = week(id), prog = st.gradeProgress(S, w.grade), now = nowIs(S);
-  if (prog.finished) return `<div class="tw"><b>${GRADE_NAMES[w.grade]} is finished!</b></div><button class="btn sun" id="start" data-w="${id}" data-d="0">${I.star} My certificate</button>`;
-  return `<div class="tw"><b>${esc(w.title)}</b><div class="dots5" role="img" aria-label="Day ${now.d} of 5">${dayDots(now, I.check)}</div></div>` +
-    `<button class="btn go" id="start" data-w="${id}" data-d="${now.d}">${I.play} ${now.mid ? 'Go on' : esc(now.n)}</button>`;
+  if (prog.finished) return `<div class="tw"><b>${t('school.gradeFinished', `${GRADE_NAMES[w.grade]} is finished!`, { grade: GRADE_NAMES[w.grade] })}</b></div><button class="btn sun" id="start" data-w="${id}" data-d="0">${I.star} ${t('school.myCertificate', 'My certificate')}</button>`;
+  return `<div class="tw"><b>${esc(w.title)}</b><div class="dots5" role="img" aria-label="${t('school.dayOf5', `Day ${now.d} of 5`, { d: now.d })}">${dayDots(now, I.check)}</div></div>` +
+    `<button class="btn go" id="start" data-w="${id}" data-d="${now.d}">${I.play} ${now.mid ? t('school.goOn', 'Go on') : esc(now.n)}</button>`;
 }
 // Touching a week on the tree: what it is about, start it, or prove he knows it.
 function weekSheet(id) {
@@ -165,9 +166,9 @@ function weekSheet(id) {
   const r = st.peek(S, id);
   const btn = (i, cls, name) => `<button class="btn ${cls}" id="${i}">${name}</button>`, puz = puzzleMark(id);
   const more = st.growing(S, id) && !now; // he went on, but he may look at it again whenever he likes
-  const list = done ? [btn('wex', 'go', 'Extra practice'), btn('wgo', 'soft', 'Play it again')] : more ? [btn('wgo', 'go', 'Look again')] : [now ? btn('wgo', 'go', 'Start') : '', btn('wout', 'soft', 'I already know this')];
-  e.innerHTML = `<div class="wpaper"><button class="wx" aria-label="Close">×</button>${done ? badge(w.week - 1, 104) : more ? `<svg class="wgrow" viewBox="-30 -32 60 60">${SPROUT}</svg>` : `<div class="wnum">${w.week}</div>`}<h2>${esc(w.title)}</h2>` +
-    `<p>${esc(w.big)}</p>${more ? '<p class="wsc">Still growing. It comes back in warm-ups.</p>' : r.sc ? `<p class="wsc">Best test: ${r.sc} of 100</p>` : ''}<div class="wbtn">${list.join('')}${puz ? btn('wpz', 'sun', `Puzzle: ${esc(puzzleTitle(id))}`) : ''}</div></div>`;
+  const list = done ? [btn('wex', 'go', t('school.extraPractice', 'Extra practice')), btn('wgo', 'soft', t('school.playAgain', 'Play it again'))] : more ? [btn('wgo', 'go', t('school.lookAgain', 'Look again'))] : [now ? btn('wgo', 'go', t('school.start', 'Start')) : '', btn('wout', 'soft', t('school.knowAlready', 'I already know this'))];
+  e.innerHTML = `<div class="wpaper"><button class="wx" aria-label="${t('school.close', 'Close')}">×</button>${done ? badge(w.week - 1, 104) : more ? `<svg class="wgrow" viewBox="-30 -32 60 60">${SPROUT}</svg>` : `<div class="wnum">${w.week}</div>`}<h2>${esc(w.title)}</h2>` +
+    `<p>${esc(w.big)}</p>${more ? `<p class="wsc">${t('school.stillGrowing', 'Still growing. It comes back in warm-ups.')}</p>` : r.sc ? `<p class="wsc">${t('school.bestTest', `Best test: ${r.sc} of 100`, { sc: r.sc })}</p>` : ''}<div class="wbtn">${list.join('')}${puz ? btn('wpz', 'sun', t('school.puzzleBtn', `Puzzle: ${esc(puzzleTitle(id))}`, { title: puzzleTitle(id) })) : ''}</div></div>`;
   $('.sc-card').append(e);
   e.onclick = (ev) => { if (ev.target === e || ev.target.closest('.wx')) e.remove(); };
   const go = e.querySelector('#wgo'), out = e.querySelector('#wout');
@@ -196,7 +197,7 @@ function player(w, o = {}) {
 function record(r) {
   const S = school.S;
   if (!r.week) return;
-  st.answered(S, r.week, r.first, r.first ? null : { why: r.why, ask: r.p.ask, given: r.given, ans: typeof r.p.ans === 'object' ? 'the picture' : r.p.ans }, Date.now(), r.part === 'extra' ? 2 : 0);
+  st.answered(S, r.week, r.first, r.first ? null : { why: r.why, ask: r.p.ask, given: r.given, ans: typeof r.p.ans === 'object' ? t('school.thePicture', 'the picture') : r.p.ans }, Date.now(), r.part === 'extra' ? 2 : 0);
   if (st.growing(S, r.week)) { if (r.part === 'warm' || r.part === 'review') st.growAnswer(S, r.week, r.first && !r.helped); } // on day 4 the review is the warm-up
   else if (r.part === 'review' || r.part === 'extra') st.reviewed(S, r.week, r.first && !r.helped);
   save();
@@ -206,7 +207,7 @@ function stopHere(pl) {
   if (document.querySelector('.wsheet')) return;
   const e = document.createElement('div');
   e.className = 'wsheet';
-  e.innerHTML = '<div class="wpaper"><h2>Stop for now?</h2><p>Next time we go on right here.</p><div class="wbtn"><button class="btn go">Keep going</button><button class="btn soft">Stop</button></div></div>';
+  e.innerHTML = `<div class="wpaper"><h2>${t('school.stopTitle', 'Stop for now?')}</h2><p>${t('school.stopBody', 'Next time we go on right here.')}</p><div class="wbtn"><button class="btn go">${t('school.keepGoing', 'Keep going')}</button><button class="btn soft">${t('school.stop', 'Stop')}</button></div></div>`;
   pl.card.append(e);
   const [a, b] = e.querySelectorAll('.btn');
   a.onclick = () => e.remove();
@@ -247,20 +248,20 @@ const warmEgg = (n) => { const e = cur().egg; e.warm = Math.min(30, (e.warm || 0
 // What he won just now: gems, and how warm the egg got. more: how much warmer the egg is than before.
 function haul(gems, more) {
   const w = cur().egg.warm || 0;
-  return `<div class="haul"><div>${GEM}+${gems}</div><div class="egg ${w >= 30 ? 'full' : ''}">${I.egg}<div class="bar" role="img" aria-label="Egg is ${Math.round((w / 30) * 100)} percent ready">` +
+  return `<div class="haul"><div>${GEM}+${gems}</div><div class="egg ${w >= 30 ? 'full' : ''}">${I.egg}<div class="bar" role="img" aria-label="${t('school.eggPercent', `Egg is ${Math.round((w / 30) * 100)} percent ready`, { pct: Math.round((w / 30) * 100) })}">` +
     `<i data-to="${(w / 30) * 100}" style="width:${(Math.max(0, w - more) / 30) * 100}%"></i></div></div></div>`;
 }
 const fillEgg = () => requestAnimationFrame(() => requestAnimationFrame(() => { for (const i of document.querySelectorAll('.haul .bar i')) i.style.width = `${i.dataset.to}%`; }));
 // title: the name of what he finished. own: ideas that were growing and are his now.
 async function dayEnd(pl, w, res, { title, egg = 0, own = [] }) {
   school.at = 'end';
-  const minutes = Math.max(1, Math.round(res.secs / 60)), stats = [[res.asked, res.asked === 1 ? 'problem' : 'problems'], ...(res.unstuck ? [[res.unstuck,
-    res.unstuck === 1 ? 'time unstuck' : 'times unstuck']] : []), ...(res.sprint ? [[res.sprint.n, res.sprint.n === 1 ? 'zoom snack' : 'zoom snacks']] : []), [minutes, minutes === 1 ? 'minute' : 'minutes']];
+  const minutes = Math.max(1, Math.round(res.secs / 60)), stats = [[res.asked, t(res.asked === 1 ? 'school.stat.problem' : 'school.stat.problems', res.asked === 1 ? 'problem' : 'problems')], ...(res.unstuck ? [[res.unstuck,
+    t(res.unstuck === 1 ? 'school.stat.timeUnstuck' : 'school.stat.timesUnstuck', res.unstuck === 1 ? 'time unstuck' : 'times unstuck')]] : []), ...(res.sprint ? [[res.sprint.n, t(res.sprint.n === 1 ? 'school.stat.zoomSnack' : 'school.stat.zoomSnacks', res.sprint.n === 1 ? 'zoom snack' : 'zoom snacks')]] : []), [minutes, t(minutes === 1 ? 'school.stat.minute' : 'school.stat.minutes', minutes === 1 ? 'minute' : 'minutes')]];
   sfx('win');
   school.room.burp(1.3);
-  stand(`<div class="fin"><h2>${esc(title)}: done!</h2>${own.map((id) => `<div class="ripe"><svg viewBox="-30 -32 60 60">${SPROUT}</svg><b>${esc(week(id).title)}</b> is yours now!</div>`).join('')}<div class="nums">${stats.map(([n, t]) => `<div>` +
-    `<b>${n}</b>${t}</div>`).join('')}</div>${haul(pl.got.gems, egg)}<div class="wbtn"><button class="btn go huge2" id="trip">${I.play} Field Trip!</button>` +
-      `<button class="btn soft sm" id="ok">To the tree</button></div></div>`);
+  stand(`<div class="fin"><h2>${t('school.doneTitle', `${title}: done!`, { title })}</h2>${own.map((id) => `<div class="ripe"><svg viewBox="-30 -32 60 60">${SPROUT}</svg><b>${esc(week(id).title)}</b> ${t('school.isYoursNow', 'is yours now!')}</div>`).join('')}<div class="nums">${stats.map(([n, lbl]) => `<div>` +
+    `<b>${n}</b>${lbl}</div>`).join('')}</div>${haul(pl.got.gems, egg)}<div class="wbtn"><button class="btn go huge2" id="trip">${I.play} ${t('school.fieldTrip', 'Field Trip!')}</button>` +
+      `<button class="btn soft sm" id="ok">${t('school.toTree', 'To the tree')}</button></div></div>`);
   fillEgg();
   $('#ok').onclick = () => home();
   $('#trip').onclick = () => fieldTrip(w.id);
@@ -278,7 +279,7 @@ export async function extraPractice(id) {
   if (res.left) { home(); return; }
   pay(pl, EXTRA_PAY);
   saveNow(true);
-  await dayEnd(pl, w, res, { title: 'Extra practice' });
+  await dayEnd(pl, w, res, { title: t('school.extraPracticeTitle', 'Extra practice') });
 }
 export async function startPuzzle(id) {
   hush();
@@ -298,9 +299,9 @@ export async function startPuzzle(id) {
 function puzzleEnd(id, won, gems) {
   const list = older(id, 3);
   school.at = 'end';
-  stand(`<div class="fin"><h2>${won ? 'You cracked it!' : 'Tough one!'}</h2><svg class="pzl" viewBox="-36 -36 72 72">${piece(won ? 'done' : '')}</svg>${haul(gems, 0)}<div class="wbtn">` +
-    `<button class="btn go huge2" id="up">${won ? 'One more, harder!' : 'Try another one'}</button><button class="btn soft sm" id="ok">To the tree</button>` +
-      `</div>${list.length ? `<div class="wbtn more"><p>or</p>${list.map((q) => `<button class="btn soft sm" data-pz="${q.week}">${esc(q.name)}</button>`).join('')}</div>` : ''}</div>`);
+  stand(`<div class="fin"><h2>${won ? t('school.crackedIt', 'You cracked it!') : t('school.toughOne', 'Tough one!')}</h2><svg class="pzl" viewBox="-36 -36 72 72">${piece(won ? 'done' : '')}</svg>${haul(gems, 0)}<div class="wbtn">` +
+    `<button class="btn go huge2" id="up">${won ? t('school.oneMoreHarder', 'One more, harder!') : t('school.tryAnother', 'Try another one')}</button><button class="btn soft sm" id="ok">${t('school.toTree', 'To the tree')}</button>` +
+      `</div>${list.length ? `<div class="wbtn more"><p>${t('school.or', 'or')}</p>${list.map((q) => `<button class="btn soft sm" data-pz="${q.week}">${esc(q.name)}</button>`).join('')}</div>` : ''}</div>`);
   $('#up').onclick = () => startPuzzle(id);
   $('#ok').onclick = () => home();
   for (const b of document.querySelectorAll('[data-pz]')) b.onclick = () => startPuzzle(b.dataset.pz);
@@ -321,9 +322,9 @@ function tripEnd({ r, n, gems = 0, warm = 0, id }) {
   const S = school.S, next = st.current(S), full = (cur().egg.warm || 0) >= 30;
   const more = S.set.mins >= 30 && next && !(S.dn?.[0] === st.dayNo() && S.dn[1] >= 2); // Dad asked for about two school days a day
   school.at = 'tripend';
-  const list = [full ? `<button class="btn go huge2" id="egg">Hatch the egg!</button>` : '', `<button class="btn ${full ? 'soft sm' : more ? 'soft' : 'go huge2'}" id="ok">To the tree</button>`,
-    more && !full ? '<button class="btn go" id="more">One more school day</button>' : ''];
-  stand(`<div class="fin"><h2>What a trip!</h2><div class="nums"><div><b>${n}</b>monster questions</div><div><b>${r}</b>right the first time</div></div>${haul(gems, warm)}<div class="wbtn">${list.join('')}</div></div>`);
+  const list = [full ? `<button class="btn go huge2" id="egg">${t('school.hatchEgg', 'Hatch the egg!')}</button>` : '', `<button class="btn ${full ? 'soft sm' : more ? 'soft' : 'go huge2'}" id="ok">${t('school.toTree', 'To the tree')}</button>`,
+    more && !full ? `<button class="btn go" id="more">${t('school.oneMoreDay', 'One more school day')}</button>` : ''];
+  stand(`<div class="fin"><h2>${t('school.whatATrip', 'What a trip!')}</h2><div class="nums"><div><b>${n}</b>${t('school.monsterQuestions', 'monster questions')}</div><div><b>${r}</b>${t('school.rightFirstTime', 'right the first time')}</div></div>${haul(gems, warm)}<div class="wbtn">${list.join('')}</div></div>`);
   fillEgg();
   $('#ok').onclick = () => home();
   if (full) $('#egg').onclick = () => leave(); // the map hatches a full egg by itself
@@ -336,7 +337,7 @@ function tripEnd({ r, n, gems = 0, warm = 0, id }) {
 async function testEnd(pl, w, res, kind) {
   const S = school.S, right = res.results.filter((r) => r.ok).length, misses = res.results.filter((r) => !r.ok), n = res.results.length;
   const out = st.testDone(S, w.id, { r: right, n, kind: kind === 'boss' && st.isUnit(w) ? 'unit' : kind, ...st.tally(res.results, w.id), misses: misses.map((m) => ({ ask: m.p.ask, given: m.given,
-    ans: typeof m.p.ans === 'object' ? 'the picture' : m.p.ans })) });
+    ans: typeof m.p.ans === 'object' ? t('school.thePicture', 'the picture') : m.p.ans })) });
   nowIs(S);
   if (school.room.hasBoss) { // the boss burps as big as the score
     pl.hushed();
@@ -350,7 +351,7 @@ async function testEnd(pl, w, res, kind) {
   saveNow(true);
   if (out.pass) { await prize(w, right, n, kind, gems); return; }
   if (kind === 'out') {
-    stand(`<div class="fin"><h2>${esc(w.title)}</h2><p>You know ${right} of ${n} already. The rest will be fun to learn.</p>${haul(gems, 2)}<div class="wbtn"><button class="btn go" id="ok">To the tree</button></div></div>`);
+    stand(`<div class="fin"><h2>${esc(w.title)}</h2><p>${t('school.knowOf', `You know ${right} of ${n} already. The rest will be fun to learn.`, { right, n })}</p>${haul(gems, 2)}<div class="wbtn"><button class="btn go" id="ok">${t('school.toTree', 'To the tree')}</button></div></div>`);
     fillEgg();
     $('#ok').onclick = () => home();
     await talk(line('outno'));
@@ -359,19 +360,19 @@ async function testEnd(pl, w, res, kind) {
   if (out.grow) { await goOn(w, right, n, misses, gems); return; }
   const low = right / n < 0.5;
   stand(`<div class="fin"><h2>${soFar(right, n)}</h2>${meter(right, n)}<p>${out.ownIdea &&
-    right / n >= st.PASS ? 'You still know the older ideas. The new one wants one more look.' : `The monster is still hungry! ${low ? 'Let us look at these together.' : 'A few of these want one more look.'}`}</p>${haul(gems, 2)}` +
-      `<div class="wbtn"><button class="btn go huge2" id="ok">Show me</button></div></div>`);
+    right / n >= st.PASS ? t('school.stillKnowOld', 'You still know the older ideas. The new one wants one more look.') : `${t('school.monsterHungry', 'The monster is still hungry!')} ${low ? t('school.lookTogether', 'Let us look at these together.') : t('school.fewMoreLook', 'A few of these want one more look.')}`}</p>${haul(gems, 2)}` +
+      `<div class="wbtn"><button class="btn go huge2" id="ok">${t('school.showMe', 'Show me')}</button></div></div>`);
   fillEgg();
   $('#ok').onclick = () => reteach(w, misses);
   school.room.mood('clap', 'prof', 2);
   await talk(line(low ? 'tough' : 'notyet'), { mood: 'comfort' });
 }
-const soFar = (right, n) => (right > 2 ? `${right} of ${n} already!` : 'That was a tough one!');
+const soFar = (right, n) => (right > 2 ? t('school.ofNAlready', `${right} of ${n} already!`, { right, n }) : t('school.toughOneShort', 'That was a tough one!'));
 // The second time around he goes on with the next idea. This one keeps growing in the warm-ups.
 async function goOn(w, right, n, misses, gems) {
   const year = st.gradeProgress(school.S, w.grade).finished;
-  stand(`<div class="fin"><h2>${soFar(right, n)}</h2>${meter(right, n)}<div class="ripe"><svg viewBox="-30 -32 60 60">${SPROUT}</svg>${esc(w.title)} is still growing.</div>` +
-    `<p>We will keep practicing this one in warm-ups.</p>${haul(gems, 2)}<div class="wbtn"><button class="btn go huge2" id="ok">On we go!</button><button class="btn soft sm" id="see">Show me first</button></div></div>`);
+  stand(`<div class="fin"><h2>${soFar(right, n)}</h2>${meter(right, n)}<div class="ripe"><svg viewBox="-30 -32 60 60">${SPROUT}</svg><b>${esc(w.title)}</b> ${t('school.stillGrowingSuffix', 'is still growing.')}</div>` +
+    `<p>${t('school.keepInWarmups', 'We will keep practicing this one in warm-ups.')}</p>${haul(gems, 2)}<div class="wbtn"><button class="btn go huge2" id="ok">${t('school.onWeGo', 'On we go!')}</button><button class="btn soft sm" id="see">${t('school.showMeFirst', 'Show me first')}</button></div></div>`);
   fillEgg();
   $('#ok').onclick = () => (year ? certificate(w.grade) : home());
   $('#see').onclick = () => reteach(w, misses);
@@ -386,7 +387,7 @@ async function finale(right, n) {
   await wait(0.75);
   school.room.bossBurp(right / n);
   b.className = 'sc-score';
-  b.innerHTML = right ? `<b>${right}</b> right!` : 'BURP!';
+  b.innerHTML = right ? `<b>${right}</b> ${t('school.rightExclaim', 'right!')}` : t('school.burp', 'BURP!');
   box.append(b);
   await Promise.race([wait(1.7 + right / n), new Promise((ok) => { box.onclick = ok; })]); // a tap goes on
   school.room.closeUp(false);
@@ -401,9 +402,9 @@ async function reteach(w, misses) {
   const res = await pl.run(plan);
   saveNow(true);
   if (res.left) { home(); return; }
-  const on = st.growing(school.S, w.id) ? 'This idea will be back in your warm-ups.' : 'Next time we do this week once more, with new numbers. Then you beat the test.';
-  stand(`<div class="fin"><h2>That went better!</h2><p>${on}</p>${pl.got.gems ? haul(pl.got.gems, 0) : ''}<div class="wbtn">` +
-    `<button class="btn sun" id="trip">${I.play} Field Trip!</button><button class="btn soft" id="ok">Back to the tree</button></div></div>`);
+  const on = st.growing(school.S, w.id) ? t('school.warmupReturns', 'This idea will be back in your warm-ups.') : t('school.weekOnceMore', 'Next time we do this week once more, with new numbers. Then you beat the test.');
+  stand(`<div class="fin"><h2>${t('school.wentBetter', 'That went better!')}</h2><p>${on}</p>${pl.got.gems ? haul(pl.got.gems, 0) : ''}<div class="wbtn">` +
+    `<button class="btn sun" id="trip">${I.play} ${t('school.fieldTrip', 'Field Trip!')}</button><button class="btn soft" id="ok">${t('school.backToTree', 'Back to the tree')}</button></div></div>`);
   $('#ok').onclick = () => home();
   $('#trip').onclick = () => fieldTrip(w.id);
   await talk(line('dayend'), { mood: 'cheer' });
@@ -412,9 +413,10 @@ async function prize(w, right, n, kind, gems) {
   const S = school.S, i = w.week - 1, prog = st.gradeProgress(S, w.grade);
   sfx('win');
   school.room.burp(1.6);
-  stand(`<div class="fin prize"><h2>${kind === 'out' ? 'You know it!' : `${st.isUnit(w) ? 'Unit Test' : 'Boss Test'} beaten!`}</h2>${meter(right, n)}<div class="sc-won"><div class="b1">${badge(i,
-    150)}<small>${esc(w.title)}</small></div><div class="b2">${partSvg(i, 190)}<small>${esc(partName(i))} for your treehouse</small></div></div>${haul(gems, kind === 'out' ? 0 : 6)}<div class="wbtn">` +
-      `<button class="btn go huge2" id="ok">${prog.finished ? 'Wow!' : 'Up the tree!'}</button>${kind === 'out' ? '' : `<button class="btn sun" id="trip">${I.play} Field Trip!</button>`}</div></div>`);
+  const testLbl = kind === 'out' ? t('school.youKnowIt', 'You know it!') : `${st.isUnit(w) ? t('school.unitTest', 'Unit Test') : t('school.bossTest', 'Boss Test')} ${t('school.beaten', 'beaten!')}`;
+  stand(`<div class="fin prize"><h2>${testLbl}</h2>${meter(right, n)}<div class="sc-won"><div class="b1">${badge(i,
+    150)}<small>${esc(w.title)}</small></div><div class="b2">${partSvg(i, 190)}<small>${esc(partName(i))} ${t('school.treehousePart', 'for your treehouse')}</small></div></div>${haul(gems, kind === 'out' ? 0 : 6)}<div class="wbtn">` +
+      `<button class="btn go huge2" id="ok">${prog.finished ? t('school.wow', 'Wow!') : t('school.upTree', 'Up the tree!')}</button>${kind === 'out' ? '' : `<button class="btn sun" id="trip">${I.play} ${t('school.fieldTrip', 'Field Trip!')}</button>`}</div></div>`);
   fillEgg();
   confetti();
   $('#ok').onclick = () => (prog.finished ? certificate(w.grade) : home());
@@ -443,8 +445,8 @@ export async function testOut(id) {
 function offerNeed(id, need) {
   const w = week(need);
   school.at = 'need';
-  stand(`<div class="fin"><h2>Warm up first?</h2><p>${esc(week(id).title)} gets much easier after a quick look at <b>${esc(w.title)}</b>.</p><div class="wbtn">` +
-    `<button class="btn go" id="ok">Warm up</button><button class="btn soft" id="no">No, go on</button></div></div>`);
+  stand(`<div class="fin"><h2>${t('school.warmUpFirst', 'Warm up first?')}</h2><p>${esc(week(id).title)} ${t('school.warmUpHintRest', 'gets much easier after a quick look at')} <b>${esc(w.title)}</b>.</p><div class="wbtn">` +
+    `<button class="btn go" id="ok">${t('school.warmUp', 'Warm up')}</button><button class="btn soft" id="no">${t('school.noGoOn', 'No, go on')}</button></div></div>`);
   $('#ok').onclick = () => startWarm(id, need);
   $('#no').onclick = () => { for (const n of st.needFirst(school.S, id)) st.warmed(school.S, id, n); startDay(id, 1); };
   talk(line('need'));
@@ -462,13 +464,12 @@ async function startWarm(id, need) {
   st.goTo(S, id);
   pay(pl, EXTRA_PAY);
   saveNow(true);
-  await dayEnd(pl, w, res, { title: 'Warm-up' });
+  await dayEnd(pl, w, res, { title: t('school.warmUpTitle', 'Warm-up') });
 }
 export async function certificate(g) {
   const { certificateHtml, printNow } = await import('./report.js');
   school.at = 'certificate';
-  stand(`<div class="fin">${certificateHtml(cur().name, g, school.S)}<div class="wbtn">${g < 5 ? `<button class="btn go" id="ok">On to ${GRADE_NAMES[g +
-    1]}!</button>` : '<button class="btn go" id="ok">Back to the tree</button>'}<button class="btn soft" id="pr">Print</button></div></div>`);
+  stand(`<div class="fin">${certificateHtml(cur().name, g, school.S)}<div class="wbtn">${g < 5 ? `<button class="btn go" id="ok">${t('school.onToGrade', `On to ${GRADE_NAMES[g + 1]}!`, { grade: GRADE_NAMES[g + 1] })}</button>` : `<button class="btn go" id="ok">${t('school.backToTree', 'Back to the tree')}</button>`}<button class="btn soft" id="pr">${t('school.print', 'Print')}</button></div></div>`);
   confetti();
   $('#pr').onclick = () => printNow(certificateHtml(cur().name, g, school.S));
   $('#ok').onclick = async () => { if (g < 5) { ui.fade(true); await load(g + 1); st.pickGrade(school.S, g + 1); ui.fade(false); } home(true); };
@@ -480,8 +481,8 @@ export async function certificate(g) {
 // ---------- the very first visit ----------
 async function firstTime() {
   school.at = 'first';
-  stand('<div class="fin first"><h2>The Treehouse School</h2><div class="hungry">' + together(sceneOf({ story: true, ask: 'Blip has a donut.' })) +
-    '</div><p>First a little game. It shows the Professor where you start.</p><div class="wbtn"><button class="btn go huge2" id="play">Feed Blip!</button></div><div class="gr"><p>or pick a grade</p><div>' + ['K', 1, 2,
+  stand(`<div class="fin first"><h2>${t('school.treehouseSchool', 'The Treehouse School')}</h2><div class="hungry">` + together(sceneOf({ story: true, ask: 'Blip has a donut.' })) +
+    `</div><p>${t('school.placementGame', 'First a little game. It shows the Professor where you start.')}</p><div class="wbtn"><button class="btn go huge2" id="play">${t('school.feedBlip', 'Feed Blip!')}</button></div><div class="gr"><p>${t('school.pickGrade', 'or pick a grade')}</p><div>` + ['K', 1, 2,
       3, 4, 5].map((g, i) => `<button class="btn soft sm" data-g="${i}">${g}</button>`).join('') + '</div></div></div>');
   $('#play').onclick = () => startPlacement();
   for (const b of document.querySelectorAll('[data-g]')) b.onclick = async () => { hush(); await load(+b.dataset.g); st.pickGrade(school.S, +b.dataset.g); home(true); };

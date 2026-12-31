@@ -1,6 +1,7 @@
 // pad.js: big friendly keys. A number, a fraction, a time, money, or the boxes of a written sum. One pad for all of them.
 //   const a = answerPad(host, p, { board, go(value) });  a.value  a.ready  a.press('7')  a.lock(true)  a.show('65', 'ok')  a.destroy()
 import { sfx } from '../audio.js';
+import { t } from '../i18n.js';
 import { mathHtml } from './boards.js';
 
 const ICON = {
@@ -25,7 +26,7 @@ export function answerPad(host, p, o = {}) {
   const extra = fill ? (fill.blanks > 1 ? 'next' : fillDot(p) ? '.' : '') : K.dot ? '.' : K.n > 1 ? 'next' : '';
   const more = fill && fill.blanks > 1 && fillDot(p) ? '.' : '';
   el.innerHTML = `${fill ? '' : `<div class="abox">${boxes()}</div>`}<div class="keys${more ? ' more' : ''}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => key(d, d)).join('')}${key('back', ICON.back,
-    'Rub out')}${extra ? key(extra, extra === '.' ? '.' : ICON.next, extra === '.' ? 'Point' : 'Next box') : '<i class="gap"></i>'}${more ? key('.', '.', 'Point') : ''}${o.noGo ? '' : key('go', ICON.go, 'Check')}</div>`;
+    t('pad.rubOut', 'Rub out'))}${extra ? key(extra, extra === '.' ? '.' : ICON.next, extra === '.' ? t('pad.point', 'Point') : t('pad.nextBox', 'Next box')) : '<i class="gap"></i>'}${more ? key('.', '.', t('pad.point', 'Point')) : ''}${o.noGo ? '' : key('go', ICON.go, t('pad.check', 'Check'))}</div>`;
   host.append(el);
 
   function boxes() {

@@ -1,6 +1,7 @@
 // map.js: the year as a climb up a giant tree. 36 weeks, 6 treehouses. Every finished week gives a badge and one more part of a treehouse.
 //   treeSvg(list, { state(id) }) -> svg text. list: the 36 weeks. state: 'done' | 'now' | 'open'
 import { esc } from '../ui.js';
+import { t } from '../i18n.js';
 import { thing } from './boards/things.js';
 import { blip } from '../teacher/face.js';
 
@@ -141,7 +142,7 @@ function node(w, i, s) {
     9})">${CHECK}</g>` : s === 'grow' ? SPROUT : `<text y="13" text-anchor="middle" font-size="${boss ? 42 : 37}" fill="${now ? '#fff' : '#9a855a'}">${i + 1}</text>`;
   const crown = boss && !done ? `<path d="M-20 ${-r - 2}l4-17 10 10 6-15 6 15 10-10 4 17z" fill="#ffc628" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` : '';
   const guide = now ? `<g class="here" transform="translate(${p.x < CX ? r + 4 : -r - 82} -52)"><svg width="84" height="90" viewBox="0 0 160 172">${blip()}</svg></g>` : '';
-  return `<g class="tnode ${s}" data-w="${w.id}" role="button" tabindex="0" aria-label="Week ${i + 1}, ${esc(w.title)}" transform="translate(${p.x} ${p.y})"><circle r="${r +
+  return `<g class="tnode ${s}" data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(t('map.week', 'Week {n}, {title}', { n: i + 1, title: w.title }))}" transform="translate(${p.x} ${p.y})"><circle r="${r +
     16}" fill="transparent"/>${now ? `<circle class="halo" r="${r + 9}" fill="#fff1a8" opacity=".75"/>` : ''}<circle cy="7" r="${r}" fill="${INK}" opacity=".35"/>` +
       `<circle r="${r}" fill="url(#${done ? 'gold' : now ? 'hot' : 'paper'})" stroke="${done ? '#e0a020' : now ? '#fff' : '#b99c66'}" stroke-width="7"/>` +
         `<ellipse cx="${-r * 0.25}" cy="${-r * 0.5}" rx="${r * 0.42}" ry="${r * 0.18}" fill="#fff" opacity=".6"/>${crown}${face}${sign(w, r)}${guide}</g>`;
@@ -150,7 +151,7 @@ function node(w, i, s) {
 const PIECE = 'M-20 -20H-8c-6 -14 14 -14 8 0H20V-8c14 -6 14 14 0 8V20H8c6 14 -14 14 -8 0H-20V8c-14 6 -14 -14 0 -8z';
 function puzzle(w, i, how) {
   const p = spot(i), x = p.x + (p.x < CX ? -92 : 92);
-  return `<g class="tpuz ${how}" data-w="${w.id}" role="button" tabindex="0" aria-label="Monster Puzzle, ${esc(w.title)}" transform="translate(${x} ${p.y})"><circle r="38" fill="transparent"/>${piece(how)}</g>`;
+  return `<g class="tpuz ${how}" data-w="${w.id}" role="button" tabindex="0" aria-label="${esc(t('map.monsterPuzzle', 'Monster Puzzle, {title}', { title: w.title }))}" transform="translate(${x} ${p.y})"><circle r="38" fill="transparent"/>${piece(how)}</g>`;
 }
 export const piece = (how) => `<g transform="rotate(-9) scale(1.15)"><path d="${PIECE}" fill="${INK}" opacity=".25" transform="translate(0 5)"/>` +
   `<path d="${PIECE}" fill="${how === 'done' ? '#ffc628' : '#a06bff'}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><circle cx="-7" cy="-4" r="4.500" fill="#fff"/>` +

@@ -7,6 +7,7 @@
 import { weekPages, factOf } from './paper_pages.js';
 import { SHEETS, sheetPages } from './paper_sheets.js';
 import { fitPictures } from './paper_art.js';
+import { t, getLocale } from '../i18n.js';
 import { load, week as planWeek, weeks, gradeNo, GRADE_NAMES } from './plan.js';
 
 const CSS = new URL('../../css/paper.css', import.meta.url).href;
@@ -24,15 +25,20 @@ const framed = () => {
   }
 };
 const DAYS = [
-  ['d1', 'Day 1'],
-  ['d2', 'Day 2'],
-  ['d3', 'Day 3'],
-  ['d4', 'Day 4'],
-  ['d5', 'Pencil Power'],
-  ['key', 'Answers'],
+  ['d1', t('paper.day1', 'Day 1')],
+  ['d2', t('paper.day2', 'Day 2')],
+  ['d3', t('paper.day3', 'Day 3')],
+  ['d4', t('paper.day4', 'Day 4')],
+  ['d5', t('paper.day5', 'Pencil Power')],
+  ['key', t('paper.answers', 'Answers')],
 ];
-const TIP = 'Print at 100%, on letter paper. To save it: Print, then "Save as PDF" (on an iPad: Print, then Share).';
-const BLOCKED = 'Printing is blocked here. Tap "Get the file", open it, and print it from there.';
+const TIP = () =>
+  t(
+    'paper.tip',
+    'Print at 100%, on letter paper. To save it: Print, then "Save as PDF" (on an iPad: Print, then Share).',
+  );
+const BLOCKED = () =>
+  t('paper.blocked', 'Printing is blocked here. Tap "Get the file", open it, and print it from there.');
 
 // The facts he slipped on lately, the most stubborn ones first.
 export function slowFacts(S) {
@@ -65,16 +71,16 @@ function styles() {
 export async function openPaper(what, o = {}) {
   await styles();
   const st = { id: startWeek(what, o.S), show: o.show || 'week', seed: o.seed || 1, o, pages: {}, busy: 0 };
-  const el = h(`<div class="pu" role="dialog" aria-label="Paper pages"><div class="pubar">
-    <button class="x" data-do="close">Back</button><h2></h2><button data-do="prev" aria-label="week before">&lt;</button><button data-do="next" aria-label="next week">&gt;</button>
-    <button data-do="again">New numbers</button><button data-do="file">Get the file</button><button class="go" data-do="print">Print</button>
+  const el = h(`<div class="pu" role="dialog" aria-label="${t('paper.title', 'Paper pages')}"><div class="pubar">
+    <button class="x" data-do="close">${t('school.back', 'Back')}</button><h2></h2><button data-do="prev" aria-label="${t('paper.weekBefore', 'week before')}">&lt;</button><button data-do="next" aria-label="${t('paper.weekNext', 'next week')}">&gt;</button>
+    <button data-do="again">${t('paper.newNumbers', 'New numbers')}</button><button data-do="file">${t('paper.getFile', 'Get the file')}</button><button class="go" data-do="print">${t('paper.print', 'Print')}</button>
     <div class="puwhich"></div><p class="putip"></p></div><div class="sheets"></div><div class="meas" aria-hidden="true"></div></div>`);
   st.el = el;
   document.body.append(el);
   document.documentElement.classList.add('papering');
   const size = () => zoom(st);
   window.addEventListener('resize', size);
-  tell(st, framed() ? `${TIP} If nothing happens, tap "Get the file".` : TIP);
+  tell(st, framed() ? `${TIP()} ${t('paper.tipFramed', 'If nothing happens, tap "Get the file".')}` : TIP());
   const closed = new Promise((done) => {
     const act = {
       close: done,
@@ -129,7 +135,7 @@ async function draw(st) {
     view = st.el.querySelector('.sheets'),
     g = w.grade;
   const chips = [
-    ['week', 'Whole week'],
+    ['week', t('paper.wholeWeek', 'Whole week')],
     ...DAYS.filter(([id]) => id !== 'd5' || g > 1),
     ...SHEETS.filter((s) => g >= s.from && g <= s.to).map((s) => [s.id, s.name]),
   ];
@@ -142,7 +148,7 @@ async function draw(st) {
   const day = st.show === 'week' || DAYS.some(([id]) => id === st.show),
     need = day ? 'days' : st.show;
   if (!st.pages[need]) {
-    view.innerHTML = '<div class="busy">Sharpening the pencils...</div>';
+    view.innerHTML = `<div class="busy">${t('paper.busy', 'Sharpening the pencils...')}</div>`;
     await new Promise((ok) => setTimeout(ok, 30)); // lets the words appear first
     const made = await (day ? makeWeek(st) : makeSheet(st, g));
     if (turn !== st.busy) return;
@@ -210,13 +216,14 @@ export async function paperHtml(st) {
   const [css, font] = await Promise.all([fetch(CSS).then((r) => r.text()), base64(FONT)]),
     w = planWeek(st.id);
   const pages = [...st.el.querySelectorAll('.sheets .pp')].map((e) => e.outerHTML).join('\n');
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=816"><title>${fileName(st)}</title>
+  const lang = getLocale() === 'zh-CN' ? 'zh-CN' : 'en';
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=816"><title>${fileName(st)}</title>
 <style>@font-face { font-family: 'Lilita One'; src: url(${font}) format('woff2'); }
 ${css}
 html { background: #dfe8f5; } body { margin: 0; } .pp { margin: 16px auto; }
 .go { position: fixed; right: 16px; top: 16px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 16px; background: #2cc36b; color: #fff; font: 22px 'Lilita One', sans-serif; }
 @media print { html { background: #fff; } .pp { margin: 0; } .go { display: none; } }</style></head>
-<body><button class="go" onclick="print()">Print</button><!-- week ${w.id} -->${pages}</body></html>`;
+<body><button class="go" onclick="print()">${t('paper.print', 'Print')}</button><!-- week ${w.id} -->${pages}</body></html>`;
 }
 const fileName = (st) => `wildblocks-week-${st.id}-${st.show}`;
 async function saveFile(st) {
@@ -226,9 +233,9 @@ async function saveFile(st) {
   if (dl) {
     try {
       await dl.save({ filename: `${fileName(st)}.html`, data });
-      return tell(st, 'Your file is ready. Open it and tap Print.', true);
+      return tell(st, t('paper.fileReady', 'Your file is ready. Open it and tap Print.'), true);
     } catch (e) {
-      if (e?.code === 'declined' || e?.code === 'rate_limited') return tell(st, 'No file this time. Tap again if you want it.', true);
+      if (e?.code === 'declined' || e?.code === 'rate_limited') return tell(st, t('paper.fileNo', 'No file this time. Tap again if you want it.'), true);
     }
   }
   const url = URL.createObjectURL(new Blob([data], { type: 'text/html' })),
@@ -238,6 +245,6 @@ async function saveFile(st) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   const tip = st.el.querySelector('.putip');
-  tell(st, 'Your file is ready. Open it and tap Print. ', true);
-  tip.append(h(`<a href="${url}" target="_blank" rel="noopener">Nothing came? Open it in a new tab.</a>`));
+  tell(st, t('paper.fileReady', 'Your file is ready. Open it and tap Print. '), true);
+  tip.append(h(`<a href="${url}" target="_blank" rel="noopener">${t('paper.fileOpenTab', 'Nothing came? Open it in a new tab.')}</a>`));
 }

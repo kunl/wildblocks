@@ -1,0 +1,15 @@
+export default {
+  "player.leaveSchool": "离开学堂",
+  "player.gems": "宝石",
+  "player.askProfessor": "问点点老师",
+  "player.sayAgain": "再说一遍",
+  "player.hint": "提示",
+  "map.week": "第 {n} 周，{title}",
+  "map.monsterPuzzle": "怪兽拼图，{title}",
+  "face.professor": "点点老师",
+  "face.blip": "小不点",
+  "pad.rubOut": "擦掉",
+  "pad.point": "小数点",
+  "pad.nextBox": "下一格",
+  "pad.check": "检查",
+};

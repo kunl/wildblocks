@@ -1,8 +1,9 @@
 // paper_words.js: the jokes, the grown-up tips and the open questions that go on paper.
+import { t, isZh } from '../i18n.js';
 import { STRANDS } from './plan.js';
 
 // Said by the Professor (p) or by Blip (b). One for every page; the week's own joke goes on Story Day.
-export const JOKES = [
+export const JOKES_DATA = [
   ['b', 'I ate my homework. It was a piece of cake!'],
   ['p', 'Why was 6 afraid of 7? Because 7 8 9. Then 7 burped.'],
   ['b', 'My pencil is so sharp, it told ME the answer.'],
@@ -57,14 +58,22 @@ export const JOKES = [
   ['p', 'What do elves learn first? The elf-abet. And then their gnome-bers.'],
 ];
 
-// The grown-up reads the child's own name where a sentence first says he, him or his. Without a name it stays as it is.
+export function jokeAt(i) {
+  const n = JOKES_DATA.length;
+  const idx = ((i % n) + n) % n;
+  const [who, en] = JOKES_DATA[idx];
+  return [who, t(`paper.joke.${idx}`, en)];
+}
+/** @deprecated use jokeAt */
+export const JOKES = JOKES_DATA;
+
 export function named(text, name) {
   const n = String(name || '').trim(),
     nice = n === n.toUpperCase() ? n[0] + n.slice(1).toLowerCase() : n;
-  return n ? text.replace(/\b(he|him|his)\b/i, (q) => (q.toLowerCase() === 'his' ? `${nice}'s` : nice)) : text;
+  return n ? text.replace(/\b(he|him|his)\b/gi, (q) => (q.toLowerCase() === 'his' ? `${nice}'s` : nice)) : text;
 }
-// Teaching tips for the grown-up, one line each.
-export const TIPS = [
+
+export const TIPS_DATA = [
   [
     'Ask: how do you know? Do it for right answers, too.',
     'Let him show it with real things first: coins, cereal, socks.',
@@ -106,10 +115,17 @@ export const TIPS = [
     'Let him check one answer the other way around: plus for minus, times for divide.',
   ],
 ];
+export const TIPS = TIPS_DATA;
 
-// Open questions. He draws or writes, and there is no single right answer.
-// Kindergarten to 2nd grade: two for every kind of math.
-const OPEN = {
+export function tipAt(day, idx, name) {
+  const row = TIPS_DATA[day - 1];
+  const j = idx % row.length;
+  const en = row[j];
+  if (isZh()) return t(`paper.tip.${day - 1}.${j}`, en);
+  return named(en, name);
+}
+
+const OPEN_DATA = {
   number: ['Pick a number you like. Show it in three different ways.', 'Which number are you today? Draw it and say why.'],
   facts: ['Write three sums that make the same number. Circle your favorite.', 'Draw a trick that helps you with a hard fact.'],
   addsub: ['Make up your own monster story with plus or minus. Draw it.', 'Write a sum that is easy, and one that is hard. What makes it hard?'],
@@ -126,8 +142,8 @@ const OPEN = {
   data: ['Ask three people a question. Draw a graph of what they say.', 'What could you count this week? Make a table for it.'],
   algebra: ['Make a pattern for someone to finish.', 'Think of a secret rule. Write three lines and let someone guess it.'],
 };
-// 3rd to 5th grade: one of its own for every week that has this box (every second week).
-const YOURS = {
+
+const YOURS_DATA = {
   '3-02': 'Draw 12 things in equal rows. Then find two more ways to do it.',
   '3-04': 'Draw rows for 4 × 6. Now draw different rows with the same total.',
   '3-06': 'Draw a shape with 4 sides that is not a rectangle and not a rhombus. What makes it different?',
@@ -183,5 +199,31 @@ const YOURS = {
   '5-34': 'Draw a castle made of two boxes that uses 60 cubes in all. Write down all the lengths.',
   '5-36': 'Invent a new job for your island that needs fractions. Solve it, and show your steps.',
 };
-export const openQuestion = (w) => YOURS[w.id] || (OPEN[w.strand] || OPEN.addsub)[(w.week >> 1) % 2];
-export const strandName = (s) => STRANDS[s] || '';
+
+export function openQuestion(w) {
+  if (YOURS_DATA[w.id]) return t(`paper.yours.${w.id}`, YOURS_DATA[w.id]);
+  const strand = w.strand || 'addsub';
+  const idx = (w.week >> 1) % 2;
+  const en = (OPEN_DATA[strand] || OPEN_DATA.addsub)[idx];
+  return t(`paper.open.${strand}.${idx}`, en);
+}
+
+const STRAND_KEY = {
+  number: 'school.strand.number',
+  facts: 'school.strand.facts',
+  addsub: 'school.strand.addsub',
+  muldiv: 'school.strand.muldiv',
+  fractions: 'school.strand.fractions',
+  decimals: 'school.strand.decimals',
+  measure: 'school.strand.measure',
+  time: 'school.strand.time',
+  money: 'school.strand.money',
+  geometry: 'school.strand.geometry',
+  data: 'school.strand.data',
+  algebra: 'school.strand.algebra',
+};
+export function strandName(s) {
+  const en = STRANDS[s] || '';
+  const key = STRAND_KEY[s];
+  return key && en ? t(key, en) : en;
+}

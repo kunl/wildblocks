@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Wildblocks</title>
+<title data-i18n="page.title" data-i18n-fb="Wildblocks">Wildblocks</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2f8fea">
-<meta name="apple-mobile-web-app-title" content="Wildblocks">
+<meta name="apple-mobile-web-app-title" data-i18n-content="page.title" data-i18n-fb="Wildblocks" content="Wildblocks">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -77,21 +77,21 @@ html, body { margin: 0; height: 100%; background: #9cc6d8; }
 <link rel="modulepreload" href="vendor/BufferGeometryUtils.js">
 </head>
 <body>
-<div id="fade" class="on first"><div id="loading"><div class="art"></div><div class="art full"></div><h1 class="name" aria-label="Wildblocks is loading"><span style="color:#ff5a3c">W</span><span style="color:#ffb52e">I</span><span style="color:#ffe066">L</span><span style="color:#7be34f">D</span><span style="color:#39c5ff">B</span><span style="color:#8a8cff">L</span><span style="color:#d77bff">O</span><span style="color:#ff7ab8">C</span><span style="color:#ff5a3c">K</span><span style="color:#ffb52e">S</span></h1><div class="hop" aria-hidden="true"><u>1</u><u>2</u><u>3</u></div></div><div class="hop" aria-hidden="true"><u>1</u><u>2</u><u>3</u></div></div>
+<div id="fade" class="on first"><div id="loading"><div class="art"></div><div class="art full"></div><h1 class="name" data-i18n-aria aria-label="Wildblocks is loading" data-i18n="loading.aria" data-i18n-fb="Wildblocks is loading"><span style="color:#ff5a3c">W</span><span style="color:#ffb52e">I</span><span style="color:#ffe066">L</span><span style="color:#7be34f">D</span><span style="color:#39c5ff">B</span><span style="color:#8a8cff">L</span><span style="color:#d77bff">O</span><span style="color:#ff7ab8">C</span><span style="color:#ff5a3c">K</span><span style="color:#ffb52e">S</span></h1><div class="hop" aria-hidden="true"><u>1</u><u>2</u><u>3</u></div></div><div class="hop" aria-hidden="true"><u>1</u><u>2</u><u>3</u></div></div>
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/look.css">
 <link rel="stylesheet" href="css/teacher.css">
 <link rel="stylesheet" href="css/door.css">
-<canvas id="game" aria-label="Game"></canvas>
+<canvas id="game" data-i18n-aria aria-label="Game" data-i18n="hud.game" data-i18n-fb="Game"></canvas>
 <div id="hurt"></div>
 <div id="hud">
   <div id="tl"><div id="hearts" role="img"></div><div id="lives" hidden></div></div>
   <div id="prog" hidden></div>
-  <div id="tr"><div id="gems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#25cdf0"/><path d="M7 3h10l-2 7H9zM9 10h6l-3 12z" fill="#8ff0ff"/></svg><b>0</b></div><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button></div>
+  <div id="tr"><div id="gems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#25cdf0"/><path d="M7 3h10l-2 7H9zM9 10h6l-3 12z" fill="#8ff0ff"/></svg><b>0</b></div><button id="pause" data-i18n-aria aria-label="Pause" data-i18n="hud.pause" data-i18n-fb="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button></div>
   <div id="stick"><i></i></div>
-  <button id="wild" data-quiet="1" aria-label="Go wild"><span>WILD</span></button>
-  <button id="smash" data-quiet="1" aria-label="Smash"></button>
-  <button id="jump" data-quiet="1" aria-label="Jump"></button>
+  <button id="wild" data-quiet="1" data-i18n-aria aria-label="Go wild" data-i18n="hud.goWild" data-i18n-fb="Go wild"><span>WILD</span></button>
+  <button id="smash" data-quiet="1" data-i18n-aria aria-label="Smash" data-i18n="hud.smash" data-i18n-fb="Smash"></button>
+  <button id="jump" data-quiet="1" data-i18n-aria aria-label="Jump" data-i18n="hud.jump" data-i18n-fb="Jump"></button>
 </div>
 <div id="dock"><div id="combo" hidden></div><div id="hint" hidden></div><div id="ask" hidden></div></div>
 <div id="bubble" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="12" fill="#ffd84a"/><rect x="22" y="26" width="7" height="12" rx="3" fill="#141a2b"/><rect x="36" y="26" width="7" height="12" rx="3" fill="#141a2b"/><path d="M26 44q6 5 12 0" stroke="#141a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 24h9v7H2zM53 24h9v7h-9z" fill="#fffbe0"/></svg><p></p></div>

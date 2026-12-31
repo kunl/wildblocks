@@ -5,6 +5,7 @@
 //   await pl.problem(p, { help, quiet })   -> { ok, first, tries, given }
 //   pl.show(spec)  pl.say(text, { who })  pl.next(label)  pl.quit()
 import { sfx } from '../audio.js';
+import { t } from '../i18n.js';
 import { esc } from '../ui.js';
 import { board, mathHtml, fits, boardSound } from './boards.js';
 import { path } from './show.js';
@@ -52,12 +53,12 @@ export class Player {
   constructor(host, o = {}) {
     Object.assign(this, { host, o, room: o.room || dumbRoom, week: o.week || null, dead: false, waiting: new Set(), results: [], unstuck: 0, extra: 0 });
     host.innerHTML = `<div class="sc">
-      <div class="sc-top"><button class="sc-ic" data-a="home" aria-label="Leave school">${HOME}</button><div class="sc-prog"><i></i>` +
-        `</div>${o.gems ? `<div class="sc-gems" aria-label="Gems">${GEM}<b>${o.gems()}</b>` +
-          `</div>` : ''}${hooks.ask ? `<button class="sc-ic sc-askme" data-a="ask" aria-label="Ask the Professor">${ASK}</button>` : ''}</div>
-      <div class="sc-bub" hidden><p></p><button class="sc-ear" data-a="again" aria-label="Say it again">${EAR}</button></div>
-      <main class="sc-card"><div class="sc-ask" hidden><button class="sc-ear" data-a="again" aria-label="Say it again">${EAR}</button><p></p>` +
-        `<button class="sc-bulb" data-a="bulb" aria-label="Hint" hidden>${BULB}</button></div>
+      <div class="sc-top"><button class="sc-ic" data-a="home" aria-label="${t('player.leaveSchool', 'Leave school')}">${HOME}</button><div class="sc-prog"><i></i>` +
+        `</div>${o.gems ? `<div class="sc-gems" aria-label="${t('player.gems', 'Gems')}">${GEM}<b>${o.gems()}</b>` +
+          `</div>` : ''}${hooks.ask ? `<button class="sc-ic sc-askme" data-a="ask" aria-label="${t('player.askProfessor', 'Ask the Professor')}">${ASK}</button>` : ''}</div>
+      <div class="sc-bub" hidden><p></p><button class="sc-ear" data-a="again" aria-label="${t('player.sayAgain', 'Say it again')}">${EAR}</button></div>
+      <main class="sc-card"><div class="sc-ask" hidden><button class="sc-ear" data-a="again" aria-label="${t('player.sayAgain', 'Say it again')}">${EAR}</button><p></p>` +
+        `<button class="sc-bulb" data-a="bulb" aria-label="${t('player.hint', 'Hint')}" hidden>${BULB}</button></div>
         <div class="sc-mid"><div class="sc-pic"></div><div class="sc-ans"></div></div><div class="sc-foot"></div></main></div>`;
     const q = (s) => host.querySelector(s);
     Object.assign(this, { root: q('.sc'), bub: q('.sc-bub'), card: q('.sc-card'), ask: q('.sc-ask'), pic: q('.sc-pic'), ans: q('.sc-ans'), foot: q('.sc-foot'), bar: q('.sc-prog i'),
@@ -214,7 +215,7 @@ export class Player {
     this.scene(null);
     const e = (this.scenery = document.createElement('div'));
     e.className = 'sc-scene listen';
-    e.innerHTML = `<button data-a="again" aria-label="Say it again">${EAR}</button>`;
+    e.innerHTML = `<button data-a="again" aria-label="${t('player.sayAgain', 'Say it again')}">${EAR}</button>`;
     this.ask.before(e);
   }
   sceneFits() {

@@ -1,6 +1,7 @@
 // paper_practice.js: the page "Pencil Power" for 2nd to 5th grade. Long written work with room for it: stacked sums, long division, fractions, decimals.
 //   practiceGens(w)          -> the makers for this week, the week's own idea first
 //   workCard(problem)        -> { html, rows } the printed sum on squared paper, or an empty box for fractions
+import { t } from '../i18n.js';
 import { squaredSum } from './paper_art.js';
 import { text } from './paper_items.js';
 
@@ -102,13 +103,13 @@ export function workCard(p) {
   }
   // fractions and long lines: the question, room for steps, a line for the answer
   return {
-    html: `<div class="big">${text(p.ask.replace(/ = \?$/, ''))}</div><div class="p-draw steps"></div><div class="ans">Answer<u class="p-gap"></u></div>`,
+    html: `<div class="big">${text(p.ask.replace(/ = \?$/, ''))}</div><div class="p-draw steps"></div><div class="ans">${t('paper.practice.answerLabel', 'Answer')}<u class="p-gap"></u></div>`,
     rows: 7,
   };
 }
 export function practiceTip(w) {
-  if (w.grade < 3 && w.week < 14) return 'Work it out your own way. Sticks for tens and dots for ones are fine, too.'; // no stacking yet
+  if (w.grade < 3 && w.week < 14) return t('paper.practice.tipK', 'Work it out your own way. Sticks for tens and dots for ones are fine, too.');
   return w.grade < 3
-    ? 'One digit in every square. Ones under ones, tens under tens.'
-    : 'One digit in every square. Then check one answer in a second way.';
+    ? t('paper.practice.tip12', 'One digit in every square. Ones under ones, tens under tens.')
+    : t('paper.practice.tip35', 'One digit in every square. Then check one answer in a second way.');
 }

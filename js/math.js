@@ -18,6 +18,12 @@ export const STRANDS = {
   mult: { name: 'Groups, multiplying and sharing', kid: 'Groups' },
 };
 
+import { t } from './i18n.js';
+export const skillLabel = (k) => t(`skill.${k.id}.name`, k.name);
+export const skillEg = (k) => t(`skill.${k.id}.eg`, k.eg);
+export const strandLabel = (id) => t(`strand.${id}.name`, STRANDS[id].name);
+export const strandKid = (id) => t(`strand.${id}.kid`, STRANDS[id].kid);
+
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

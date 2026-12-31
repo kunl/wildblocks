@@ -3,6 +3,7 @@
 // How it works: while the trip is on, the game's Brain hands out school questions instead of its own. Rooms that need their own kind
 // of numbers (bridges, rush crowds) still get them. When he leaves the island the Brain is itself again.
 import { G } from '../core.js';
+import { t } from '../i18n.js';
 import { ui, I } from '../ui.js';
 import { cur, getBrain, saveNow } from '../save.js';
 import { SKILLS } from '../math.js';
@@ -21,8 +22,8 @@ const CALM = SKILLS.reduce((a, b) => (b.fast > a.fast ? b : a)).id; // the skill
 const pic = (b, h) => (b ? `<div class="tripic" style="height:${h}px">${still({ ...b, hands: undefined })}</div>` : '');
 function card(p, sub) {
   const long = p.ask.length > 40 || p.story, ask = mathHtml(blocky(p.ask));
-  return `<div class="q ${long ? 'tale' : ''}"><button class="say" aria-label="Read it to me">${I.say}</button><div>${long ? `<p>${ask}</p>` : `<b>${ask}</b>`}${pic(p.b,
-    innerHeight < 560 ? 62 : 104)}${sub ? `<small>${sub}</small>` : ''}</div><button class="bulb" aria-label="Show me a picture">${I.bulb}</button></div>`;
+  return `<div class="q ${long ? 'tale' : ''}"><button class="say" aria-label="${t('foes.ask.readAloud', 'Read it to me')}">${I.say}</button><div>${long ? `<p>${ask}</p>` : `<b>${ask}</b>`}${pic(p.b,
+    innerHeight < 560 ? 62 : 104)}${sub ? `<small>${sub}</small>` : ''}</div><button class="bulb" aria-label="${t('foes.ask.showPicture', 'Show me a picture')}">${I.bulb}</button></div>`;
 }
 // One tap shows the first step. After two misses the whole answer.
 function help(p, all) {
@@ -71,7 +72,7 @@ export function start(id, back) {
     G.camera = 1;
     moreMonsters();
     on.run = G.run;
-    ui.banner('FIELD TRIP!', w.title, 2600, 'gold');
+    ui.banner(t('school.fieldTrip', 'FIELD TRIP!'), w.title, 2600, 'gold');
     ui.fade(false);
   }, 280);
   const was = G.onStageDone;
